@@ -1,33 +1,178 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Gündüz — griler Apple kuralıyla: R=G, B=R+2 (düz gri sarımsı algılanır) */
 :root {
-  --background: #f5f5f5;
-  --foreground: #171717;
+  /* Kenar payı: konteyner = min(maxW, 100vw − 2×edge). Masaüstünde eski 48px; mobilde daralır */
+  --edge: 48px;
+  --bg: #f5f5f7;
+  --surface: #fafafc;
+  --surface-2: #ffffff;
+  --border-subtle: #ebebed;
+  --border: #d9d9db;
+  --muted: #b8b8ba;
+  --text-tertiary: #6c6c6e;
+  --text-secondary: #5b5b5d;
+  --text: #111113;
+  --text-strong: #08080a;
+  --scrim: rgba(17, 17, 19, 0.12); /* menü açıkken sayfa üstündeki karartma */
+
+  --red: #8e2633;
+  --amber: #b96b05;
+  --teal: #34788f;
+  --green: #527148;
+  --brown: #80634e;
+  --slate: #626a7a;
+  --blue: #315fcf;
 }
 
+/* Gece — aynı kural: R=G, B=R+2 */
+[data-theme="dark"] {
+  --bg: #0b0b0d;
+  --surface: #111113;
+  --surface-2: #18181a;
+  --border-subtle: #1f1f21;
+  --border: #2c2c2e;
+  --muted: #434345;
+  --text-tertiary: #878789;
+  --text-secondary: #b4b4b6;
+  --text: #f3f3f5;
+  --text-strong: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.45);
+
+  --red: #b64a58;
+  --amber: #d08a2e;
+  --teal: #5c9cb0;
+  --green: #76936c;
+  --brown: #a17f65;
+  --slate: #858d9c;
+  --blue: #6e8fff;
+}
+
+/* Tailwind class'ları: bg-bg, bg-surface, text-text, border-border, text-red, bg-blue ... */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: monospace;
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border-subtle: var(--border-subtle);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text: var(--text);
+  --color-text-strong: var(--text-strong);
+  --color-red: var(--red);
+  --color-amber: var(--amber);
+  --color-teal: var(--teal);
+  --color-green: var(--green);
+  --color-brown: var(--brown);
+  --color-slate: var(--slate);
+  --color-blue: var(--blue);
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: var(--font-switzer), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #141414;
-    --foreground: #ededed;
+/* Arama sonuçları: her yeni listede öğeler solup gelir */
+/* Kaydırmayla belirme (Apple bölüm geçişleri): öğe görünüme girerken aşağıdan yükselip belirir,
+   çıkarken geri gider. Kaydırmaya bağlı (scroll-driven), JS yok; desteklenmeyen tarayıcıda hep görünür. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes reveal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  /* Öğe alt kenardan girer; ekranın ortasına gelene kadar belirir (daha yukarıda, gözle görülür) */
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 22%;
+  }
+  .reveal-icon {
+    animation: reveal-scale linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 25%;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
-  overflow-x: clip;
+/* Human hero: ortadan yayılan kalp dalgası — büyür, büyüdükçe silinir */
+@keyframes heart-ripple {
+  /* Tek vuruş: ortadan yarı genişliğe kadar hızlı açılır, yavaşlayarak silinir; kalan sürede görünmez bekler */
+  0% {
+    opacity: 0;
+    transform: scale(0.02);
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+  6% {
+    opacity: 0.07;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+/* Company / Purpose simge kartı: gliften dışarı yayılan ince halka. Hızlı açılır, yavaşlayarak silinir,
+   kalan sürede bekler; üç halka gecikmeli çalışır */
+@keyframes ring-out {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+  8% {
+    opacity: 0.45;
+    animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --edge: 20px;
+    /* Kaydırmalı video sahnesi mobilde kısa (metin katmanları gizli, yalnızca video akar) */
+    --scene-scale: 0.45;
+  }
 }

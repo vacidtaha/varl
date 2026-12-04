@@ -1,69 +1,36 @@
-# VARL — varl.net
-
-Corporate website for **Vacid Advanced Research Labs (VARL)**, a computational biology company building platforms that simulate living systems at molecular resolution.
-
-## Tech Stack
-
-- **Framework** — Next.js 16 (App Router)
-- **Language** — TypeScript
-- **Styling** — Tailwind CSS 4
-- **Email** — Resend
-- **Deployment** — Vercel
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 
+First, run the development server:
+
 ```bash
-npm install
 npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Project Structure
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-```
-src/
-├── app/                  # Pages & API routes (App Router)
-│   ├── page.tsx          # Homepage
-│   ├── layout.tsx        # Root layout, metadata, JSON-LD
-│   ├── sitemap.ts        # Dynamic sitemap generation
-│   ├── robots.ts         # Robots.txt generation
-│   ├── health/           # Health vertical
-│   ├── food/             # Food vertical
-│   ├── science/          # Science & platform
-│   ├── publications/     # Research publications
-│   ├── latest/           # News & articles
-│   │   └── [slug]/       # Dynamic article pages
-│   ├── about/            # About the company
-│   ├── investors/        # Investor relations
-│   ├── partnerships/     # Partnership info
-│   ├── contact/          # Contact form
-│   ├── api/              # API documentation page + routes
-│   │   ├── contact/      # POST /api/contact
-│   │   └── api-access/   # POST /api/api-access
-│   ├── api-access/       # API access request form
-│   ├── apply/            # Job application form
-│   ├── white-papers/     # White papers (noindex)
-│   └── (legal)/          # compliance, privacy, terms, cookies, disclaimer, api-policy
-├── components/           # Shared React components
-├── data/                 # Static data (articles)
-└── types/                # TypeScript declarations
-```
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Scripts
+## Learn More
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-| `node scripts/generate-founding-letter.js` | Regenerate founding letter PDF |
+To learn more about Next.js, take a look at the following resources:
 
-## Environment Variables
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-Create `.env.local`:
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-```
-RESEND_API_KEY=your_resend_api_key
-```
+## Deploy on Vercel
+
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

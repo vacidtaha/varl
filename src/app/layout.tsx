@@ -1,147 +1,55 @@
-import type { Metadata } from "next";
-import CookieConsent from "@/components/CookieConsent";
-import ErrorSuppressor from "@/components/ErrorSuppressor";
+import type { Metadata, Viewport } from "next";
+import { switzer } from "@/fonts";
+import Header from "@/components/header";
+import MobileHeader from "@/components/mobile-header";
+import Footer from "@/components/footer";
+import RegionBanner from "@/components/region-banner";
 import "./globals.css";
 
-const SITE_URL = "https://varl.net";
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
+// Site kimliği: varl.net (metadataBase, paylaşım kartları buradan mutlak URL alır); sayfalar kendi başlığını verir
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "VARL — Vacid Advanced Research Labs",
-    template: "%s | VARL",
-  },
+  metadataBase: new URL("https://varl.net"),
+  title: "VARL",
+  applicationName: "VARL",
   description:
-    "VARL builds computational biology platforms that simulate living systems at molecular resolution — from early disease detection to regenerative agriculture.",
-  keywords: [
-    "VARL",
-    "Vacid Advanced Research Labs",
-    "computational biology",
-    "digital twin",
-    "biological simulation",
-    "drug discovery",
-    "personalized medicine",
-    "precision agriculture",
-    "molecular simulation",
-    "AI healthcare",
-    "biotech",
-    "disease modeling",
-    "food security",
-    "regenerative agriculture",
-  ],
-  authors: [{ name: "VARL", url: SITE_URL }],
-  creator: "VARL",
-  publisher: "VARL",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: [
-      { url: "/og-image.png" },
-    ],
-  },
-  alternates: {
-    canonical: SITE_URL,
-  },
+    "VARL is a research company working across human health, energy, water, food, Earth, and space, turning what isn’t possible today into tomorrow’s standard.",
   openGraph: {
-    title: "VARL — Vacid Advanced Research Labs",
-    description:
-      "We simulate the human body and agricultural systems at molecular resolution to detect disease before symptoms appear and build food systems that can feed the planet.",
-    url: SITE_URL,
-    siteName: "VARL",
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: "VARL — Vacid Advanced Research Labs",
-      },
-    ],
-    locale: "en_US",
     type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "VARL — Vacid Advanced Research Labs",
+    siteName: "VARL",
+    url: "https://varl.net",
+    title: "VARL",
     description:
-      "Computational biology platforms that simulate living systems. From early disease detection to regenerative agriculture.",
-    images: [`${SITE_URL}/og-image.png`],
+      "Research across human health, energy, water, food, Earth, and space, turning what isn’t possible today into tomorrow’s standard.",
+    locale: "en_US",
   },
+  // Paylaşım görseli: src/app/opengraph-image.png (1200×630) Next tarafından otomatik og:image / twitter:image olur
+  twitter: { card: "summary_large_image", title: "VARL", site: "@varl" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Alttaki sabit ülke/bölge şeridi: şimdilik kapalı
+const REGION_BANNER = false;
+
+// Sayfa boyanmadan önce temayı uygula (ışık patlaması olmasın). Varsayılan koyu; ziyaretçi footer'dan değiştirirse kayıtlı seçim geçerli
+const themeScript = `(function(){try{var t=localStorage.getItem("theme")||"dark";var r=t==="auto"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;document.documentElement.dataset.theme=r;document.documentElement.style.colorScheme=r}catch(e){}})()`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${switzer.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "VARL",
-              legalName: "Vacid Advanced Research Labs",
-              url: SITE_URL,
-              logo: `${SITE_URL}/header-logo.png`,
-              description:
-                "VARL builds computational biology platforms that simulate living systems at molecular resolution to detect disease, design personalized treatments, and optimize global food systems.",
-              foundingDate: "2024",
-              sameAs: [],
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Istanbul",
-                addressCountry: "TR",
-              },
-              contactPoint: {
-                "@type": "ContactPoint",
-                email: "contact@varl.net",
-                contactType: "general",
-              },
-              knowsAbout: [
-                "Computational Biology",
-                "Digital Twin Technology",
-                "Molecular Simulation",
-                "Drug Discovery",
-                "Precision Medicine",
-                "Agricultural Technology",
-                "Regenerative Agriculture",
-                "AI in Healthcare",
-              ],
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "VARL",
-              alternateName: "Vacid Advanced Research Labs",
-              url: SITE_URL,
-            }),
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="antialiased" suppressHydrationWarning>
-        <ErrorSuppressor />
-        <CookieConsent />
+      {/* Ülke/bölge şeridi şimdilik pasif (REGION_BANNER=true ile açılır); açıkken alt boşluk 84px */}
+      <body className={`min-h-full flex flex-col ${REGION_BANNER ? "pb-[84px]" : ""}`}>
+        {/* Masaüstü header md ve üstü; mobil header md altı. İkisi de 52px şerit; sayfa boşluğu header yüksekliğini izler */}
+        <div className="hidden md:block">
+          <Header />
+        </div>
+        <MobileHeader />
         {children}
+        <Footer />
+        {REGION_BANNER && <RegionBanner />}
       </body>
     </html>
   );

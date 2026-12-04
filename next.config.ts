@@ -1,11 +1,38 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: {
-    optimizePackageImports: ["lucide-react", "recharts"],
-  },
-  images: {
-    formats: ["image/avif", "image/webp"],
+  async redirects() {
+    return [
+      // Technology now lives within Research. Specific routes precede the fallback.
+      { source: "/technology", destination: "/research", permanent: true },
+      { source: "/technology/models", destination: "/research#models-and-data", permanent: true },
+      { source: "/technology/intelligence", destination: "/research#models-and-data", permanent: true },
+      { source: "/technology/biology", destination: "/research#programs", permanent: true },
+      { source: "/technology/matter", destination: "/research#programs", permanent: true },
+      { source: "/technology/autonomy", destination: "/research#methods", permanent: true },
+      { source: "/technology/engineering", destination: "/research#methods", permanent: true },
+      { source: "/technology/platforms", destination: "/research#resources", permanent: true },
+      { source: "/technology/safety-and-validation", destination: "/research#methods", permanent: true },
+      { source: "/technology/technical-publications", destination: "/research/publications", permanent: true },
+      { source: "/technology/open-technology", destination: "/research#open-research", permanent: true },
+      { source: "/technology/developer-resources", destination: "/research#resources", permanent: true },
+      { source: "/technology/documentation", destination: "/research#resources", permanent: true },
+      { source: "/technology/apis-and-tools", destination: "/research#resources", permanent: true },
+      { source: "/technology/open-source", destination: "/research#open-research", permanent: true },
+      { source: "/technology/system-status", destination: "/research", permanent: true },
+      { source: "/technology/:path*", destination: "/research", permanent: true },
+
+      // Keep existing Research links working while their content lives on the overview.
+      { source: "/research/research-programs", destination: "/research#programs", permanent: true },
+      { source: "/research/methods", destination: "/research#methods", permanent: true },
+      { source: "/research/models-and-data", destination: "/research#models-and-data", permanent: true },
+      { source: "/research/open-research", destination: "/research#open-research", permanent: true },
+      { source: "/research/data", destination: "/research#data", permanent: true },
+      { source: "/research/code", destination: "/research#code-and-tools", permanent: true },
+      { source: "/research/code-and-tools", destination: "/research#code-and-tools", permanent: true },
+      { source: "/research/protocols", destination: "/research#protocols", permanent: true },
+      { source: "/research/research-library", destination: "/research#research-library", permanent: true },
+    ];
   },
 };
 
