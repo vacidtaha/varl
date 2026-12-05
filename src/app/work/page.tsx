@@ -74,9 +74,6 @@ const icons: Record<string, Icon> = {
 };
 const tilt: Record<string, string> = { Energy: "rotate-[30deg]" }; // pil çapraz
 
-// Kaydırmayla belirme sınıfı: ilk bant (Human) sayfa açılırken zaten görünür, animasyon almaz
-const reveal = (item: string, cls: "reveal" | "reveal-icon") => (item === "Human" ? "" : cls);
-
 export default function Work() {
   return (
     <main className={styles.page}>
@@ -113,10 +110,10 @@ export default function Work() {
             <article key={item} id={slug(item)} className={styles.area} aria-labelledby={`${slug(item)}-title`}>
               <div className={styles.areaInner} data-text-right={textOnRight}>
                 <div aria-hidden="true" className={styles.areaVisual} style={{ color: accents[item] }}>
-                  <Glyph weight="fill" size={320} className={`${styles.areaIcon} ${reveal(item, "reveal-icon")} ${tilt[item] ?? ""}`} />
+                  <Glyph weight="fill" size={320} className={`${styles.areaIcon} ${tilt[item] ?? ""}`} />
                 </div>
                 {copy[item] && (
-                  <div className={`${styles.areaCopy} ${reveal(item, "reveal")}`}>
+                  <div className={styles.areaCopy}>
                     <h2 id={`${slug(item)}-title`}>{item}</h2>
                     <p>{copy[item].text}</p>
                     <Link href={`/work/${slug(item)}`} className={styles.explore}>

@@ -26,9 +26,7 @@
   font-size: 13px;
   font-weight: 500;
   letter-spacing: -.01em;
-  transition: color 180ms ease;
 }
-.areaNavLink:hover { color: var(--text-strong); }
 .areaNavLink:focus-visible, .explore:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; }
 
 .hero {
@@ -112,8 +110,6 @@
   font-weight: 500;
   letter-spacing: -.01em;
 }
-.explore svg { transition: transform 200ms ease; }
-.explore:hover svg { transform: translate(2px, -2px); }
 
 /* Keep the alternating composition roomy before switching to a single column. */
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -153,10 +149,4 @@
   .areaCopy h2 { font-size: 40px; line-height: 1.08; letter-spacing: -.04em; }
   .areaCopy p { margin-top: 24px; font-size: 16px; line-height: 1.6; }
   .explore { margin-top: 24px; }
-  .areaCopy:global(.reveal), .areaIcon:global(.reveal-icon) { animation-range: entry 0% entry 30%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .areaCopy:global(.reveal), .areaIcon:global(.reveal-icon) { animation: none; }
-  .explore svg { transition: none; }
 }
