@@ -18,7 +18,7 @@ const BG = [
  */
 export default function CareersManifesto() {
   return (
-    <section aria-label="Why VARL" className="text-white" style={{ background: BG }}>
+    <section data-company-section="manifesto" aria-label="Why VARL" className="text-white" style={{ background: BG }}>
       {/* Newsroom ile aynı hiza: iç genişlik min(976px, 100vw − 96px) */}
       <div className="mx-auto w-[min(976px,100vw-2*var(--edge))] pt-36 pb-44 max-md:pt-24 max-md:pb-28">
         <p

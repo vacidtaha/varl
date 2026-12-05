@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCompanyCarousel } from "./use-company-carousel";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import Link from "next/link";
 import Image from "next/image";
@@ -34,54 +34,13 @@ const teams: Team[] = [
  * üstte ortada, altta beyaz "Learn more" pill; okunurluk için üstten ve alttan hafif karartma. Altta sağda oklar.
  */
 export default function CareersOtherTeams() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      setAtStart(el.scrollLeft <= 1);
-      setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  // Her basışta tek kart kaydır (kart hizasına oturarak); ease-in-out
-  const page = (dir: 1 | -1) => {
-    const el = ref.current;
-    if (!el) return;
-    const from = el.scrollLeft;
-    const max = el.scrollWidth - el.clientWidth;
-    const first = el.firstElementChild as HTMLElement | null;
-    const stepW = (first?.offsetWidth ?? W) + GAP;
-    const idx = Math.round(from / stepW) + dir;
-    const to = Math.max(0, Math.min(max, idx * stepW));
-    const dist = to - from;
-    if (Math.abs(dist) < 1) return;
-    const dur = Math.min(1000, 500 + Math.abs(dist) * 0.35);
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / dur);
-      el.scrollLeft = from + dist * ease(t);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  const { ref, id, atStart, atEnd, page } = useCompanyCarousel();
 
   const arrow =
     "flex h-9 w-9 items-center justify-center rounded-full bg-white/12 text-white transition-opacity duration-200 disabled:cursor-default disabled:opacity-35 enabled:cursor-pointer enabled:hover:bg-white/20";
 
   return (
-    <section aria-labelledby="other-teams-heading" className="bg-black pt-24 pb-28 text-white">
+    <section data-company-section="other-teams" aria-labelledby="other-teams-heading" className="bg-black pt-24 pb-28 text-white">
       <div style={{ paddingInline: SIDE }}>
         <h2 id="other-teams-heading" className="mb-14 text-[48px] font-semibold leading-none tracking-[-0.03em] max-md:text-[34px]">
           Explore other teams.
@@ -90,6 +49,10 @@ export default function CareersOtherTeams() {
 
       <div
         ref={ref}
+        id={id}
+        tabIndex={0}
+        aria-label="Other teams"
+        data-company-carousel
         className="flex items-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ gap: GAP, paddingLeft: SIDE, paddingRight: 24 }}
       >
@@ -119,11 +82,11 @@ export default function CareersOtherTeams() {
         ))}
       </div>
 
-      <div className="mt-8 flex justify-end gap-3" style={{ paddingInline: SIDE }}>
-        <button type="button" onClick={() => page(-1)} disabled={atStart} aria-label="Previous" className={arrow}>
+      <div data-company-controls className="mt-8 flex justify-end gap-3" style={{ paddingInline: SIDE }}>
+        <button type="button" onClick={() => page(-1)} disabled={atStart} aria-label="Previous team" aria-controls={id} className={arrow}>
           <CaretLeft size={15} weight="bold" />
         </button>
-        <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={arrow}>
+        <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next team" aria-controls={id} className={arrow}>
           <CaretRight size={15} weight="bold" />
         </button>
       </div>

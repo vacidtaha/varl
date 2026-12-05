@@ -1,3 +1,4 @@
+.openingEnd { display: none; }
 
 @media (max-width: 767px) {
   .page {
@@ -22,6 +23,8 @@
 
   .page h3 { text-wrap: balance; }
 
+  .heroSection { margin-top: calc(-48px - env(safe-area-inset-top, 0px)); }
+
   .hero {
     height: auto;
     border-radius: 0;
@@ -31,10 +34,10 @@
     position: relative;
     top: auto !important;
     z-index: 1;
-    min-height: max(620px, 100vh);
-    min-height: max(620px, 100lvh);
+    min-height: max(620px, 100vh, var(--human-screen-height, 0px));
+    min-height: max(620px, 100lvh, var(--human-screen-height, 0px));
     justify-content: center;
-    padding: 112px var(--edge) 88px;
+    padding: calc(112px + env(safe-area-inset-top, 0px)) var(--edge) calc(88px + env(safe-area-inset-bottom, 0px));
     text-shadow: none;
   }
 
@@ -51,7 +54,9 @@
     text-wrap: balance;
   }
 
-  .heartWaves { inset: 0 0 auto; height: max(620px, 100lvh); }
+  .openingEnd { display: block; height: 0; pointer-events: none; }
+
+  .heartWaves { inset: 0 0 auto; height: max(620px, 100lvh, var(--human-screen-height, 0px)); }
   .heartWaves svg { width: 150vw; height: 150vw; }
 
   .heroCopy {
@@ -134,10 +139,10 @@
   .solution p, .focusIntro p { font-size: 18px; line-height: 1.5; }
 }
 
-/* Safari paints the uncovered screen edge from the document background.
-   Match Human's opening only while its mobile header is pink and no overlay is open. */
+/* Match the native canvas while the pink opening fills the visual viewport.
+   An open menu or region picker owns that canvas until it closes. */
 @media (max-width: 767px) {
-  :global(html:not([data-overlay])) :global(body):has(.page):has(:global(header[data-surface="false"][data-tinted="true"])) {
+  :global(html:not([data-overlay])) :global(body):has(.page):has(:global([data-human-opening="full"])):not(:has(:global(header[data-surface="true"]))) {
     background: #ff0a54;
   }
 }

@@ -181,6 +181,7 @@ export default function Principles() {
   // -1: henüz hiçbiri açık değil; panel ekrana kaydırılınca ilk madde kendiliğinden açılır
   const [active, setActive] = useState(-1);
   const [open, setOpen] = useState(true);
+  const [mobileActive, setMobileActive] = useState<number | null>(0);
   const panelRef = useRef<HTMLDivElement>(null);
   const [dir, setDir] = useState<1 | -1>(1);
   const [prev, setPrev] = useState<number | null>(null); // sağda solmakta olan eski içerik
@@ -255,14 +256,14 @@ export default function Principles() {
     "flex h-8 w-8 items-center justify-center rounded-full bg-[#e8e8ed] text-text transition-colors duration-200 disabled:cursor-default disabled:opacity-30 enabled:cursor-pointer enabled:hover:bg-[#dcdce1] [[data-theme=dark]_&]:bg-[#2c2c2e] [[data-theme=dark]_&]:enabled:hover:bg-[#3a3a3c]";
 
   return (
-    <section aria-labelledby="principles-heading" className="py-28">
+    <section data-company-section="principles" aria-labelledby="principles-heading" className="py-28">
       {/* Sağ panel geçiş kareleri: yeni içerik --dy kadar öteden yumuşak gelir, eski tersine sönüp gider */}
       <style>{`
         @keyframes principle-in { from { opacity: 0; transform: translateY(var(--dy)) scale(0.985); } to { opacity: 1; transform: none; } }
         @keyframes principle-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(calc(var(--dy) * -1)) scale(0.985); } }
       `}</style>
       {/* Purpose (ValuesRow) ile aynı hiza: iç genişlik min(1120px, 100vw − 96px) */}
-      <div className="mx-auto w-[min(1120px,100vw-2*var(--edge))]">
+      <div data-company-intro className="mx-auto w-[min(1120px,100vw-2*var(--edge))]">
         <h2 id="principles-heading" className="text-[40px] font-semibold leading-none tracking-[-0.03em] text-text-strong max-md:text-[32px]">
           Principles
         </h2>
@@ -276,7 +277,7 @@ export default function Principles() {
         </p>
 
         {/* Panel */}
-        <div ref={panelRef} className="relative mt-14 overflow-hidden rounded-[28px] bg-[#f5f5f7] [[data-theme=dark]_&]:bg-[#1d1d1f]">
+        <div data-company-desktop-principles ref={panelRef} className="relative mt-14 overflow-hidden rounded-[28px] bg-[#f5f5f7] [[data-theme=dark]_&]:bg-[#1d1d1f]">
           <button
             type="button"
             aria-label={open ? "Collapse principles" : "Expand principles"}
@@ -347,6 +348,38 @@ export default function Principles() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div data-company-mobile-principles>
+          {principles.map((principle, index) => {
+            const expanded = mobileActive === index;
+            const [FirstIcon, SecondIcon] = principle.icons;
+            return (
+              <div key={principle.label} data-company-principle>
+                <button
+                  id={`company-principle-button-${index}`}
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={`company-principle-copy-${index}`}
+                  onClick={() => setMobileActive(expanded ? null : index)}
+                >
+                  <span>{principle.title}</span>
+                  <CaretDown size={20} weight="regular" aria-hidden="true" />
+                </button>
+                <div data-company-principle-reveal data-open={expanded} inert={!expanded} aria-hidden={!expanded}>
+                  <div>
+                    <div id={`company-principle-copy-${index}`} role="region" aria-labelledby={`company-principle-button-${index}`}>
+                      <div data-company-principle-icons aria-hidden="true">
+                        <FirstIcon size={48} weight="light" />
+                        <SecondIcon size={44} weight="light" />
+                      </div>
+                      <p>{principle.text}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Alt satır: Purpose'taki "Read our purpose" ile aynı düzen ve ölçü */}

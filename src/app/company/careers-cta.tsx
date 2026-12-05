@@ -15,7 +15,7 @@ const BG = [
  */
 export default function CareersCta() {
   return (
-    <section aria-label="Explore all opportunities" className="text-white" style={{ background: BG }}>
+    <section data-company-section="careers-cta" aria-label="Explore all opportunities" className="text-white" style={{ background: BG }}>
       <div className="mx-auto flex w-[min(976px,100vw-2*var(--edge))] flex-col items-center py-52 text-center max-md:py-32">
         <p className="text-[22px] font-medium text-white/90">Corporate Functions</p>
         <h2 className="mt-4 text-[56px] font-semibold leading-[1.08] tracking-[-0.028em] max-md:text-[38px]">Explore all opportunities.</h2>

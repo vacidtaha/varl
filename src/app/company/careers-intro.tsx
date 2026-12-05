@@ -34,6 +34,7 @@ export default function CareersIntro() {
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
+    const staticLayout = window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)");
     let sp = -1;
     let raf = 0;
     let inView = false;
@@ -46,6 +47,7 @@ export default function CareersIntro() {
 
     const tick = () => {
       raf = 0;
+      if (staticLayout.matches) return;
       const raw = progress();
       if (sp < 0) sp = raw;
       const diff = raw - sp;
@@ -78,6 +80,11 @@ export default function CareersIntro() {
     };
 
     const onScroll = () => {
+      if (staticLayout.matches) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver(([e]) => {
@@ -87,8 +94,10 @@ export default function CareersIntro() {
     io.observe(el);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    staticLayout.addEventListener("change", onScroll);
     onScroll();
     return () => {
+      staticLayout.removeEventListener("change", onScroll);
       io.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -97,12 +106,13 @@ export default function CareersIntro() {
   }, []);
 
   return (
-    <section aria-label="Careers" className="bg-[#0b0b0d] text-white">
+    <section data-company-section="careers-intro" aria-label="Careers" className="bg-[#0b0b0d] text-white">
       {/* Uzun bölüm: 260vh kaydırma; sahne ekrana yapışık. Gradyan sahnenin üstünde: ekranla birlikte durur, kaymaz */}
-      <div ref={wrap} className="relative" style={{ height: "260vh" }}>
-        <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden" style={{ background: BG }}>
+      <div data-company-careers-scroll ref={wrap} className="relative" style={{ height: "260vh" }}>
+        <div data-company-careers-scene className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden" style={{ background: BG }}>
           {/* 1) Büyük gradyanlı başlık */}
           <h2
+            data-company-careers-title
             className="absolute px-8 text-center text-[144px] font-semibold leading-[1.18] tracking-[-0.045em] max-md:text-[64px]"
             style={{
               backgroundImage: INK,
@@ -119,6 +129,7 @@ export default function CareersIntro() {
           {/* 2) Fotoğraf kartı: küçükten tam ekrana */}
           <div
             ref={card}
+            data-company-careers-photo
             className="relative z-10 overflow-hidden will-change-[width,height]"
             style={{ width: "26vw", height: "1.5vh", opacity: 0, borderRadius: 24 }}
           >
@@ -128,6 +139,7 @@ export default function CareersIntro() {
             {/* 3) Alt başlık */}
             <p
               ref={line}
+              data-company-careers-caption
               className="absolute inset-x-0 -translate-y-1/2 px-8 text-center text-[80px] font-semibold leading-[1.04] tracking-[-0.035em] max-md:px-5 max-md:text-[34px] [text-shadow:0_2px_28px_rgba(0,0,0,0.4)]"
               style={{ opacity: 0, top: "50%" }}
             >

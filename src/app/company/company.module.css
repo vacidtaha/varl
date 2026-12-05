@@ -1,0 +1,124 @@
+.page [data-company-mobile-principles] { display: none; }
+.page :is(a, button):focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+@media (max-width: 767px) {
+  .page { --edge: clamp(24px, 8.2vw, 32px); }
+  .page [data-company-hero] { padding: 44px var(--edge) 64px; min-height: 0; }
+  .page [data-company-search] { display: none; }
+  .page [data-company-hero-inner] { margin-top: 0; padding: 0; gap: 36px; }
+  .page [data-company-hero-inner] h1 { font-size: clamp(40px, 11vw, 48px); line-height: 1.06; font-weight: 600; letter-spacing: -.035em; }
+  .page [data-company-hero-link] { position: static; margin-top: 20px; min-height: 44px; font-size: 16px; }
+
+  .page [data-company-section="purpose"],
+  .page [data-company-section="how"],
+  .page [data-company-section="principles"] { padding-block: 72px; }
+  .page [data-company-section] h2 { font-size: 32px; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+  .page [data-company-intro] > p:first-of-type { margin-top: 24px; font-size: 23px; line-height: 1.2; letter-spacing: -.025em; }
+  .page [data-company-intro] > p:last-of-type { margin-top: 20px; font-size: 16px; line-height: 1.55; letter-spacing: -.012em; }
+  .page [data-company-section="how"] [data-company-intro] > p:last-of-type { margin-bottom: 36px; }
+  .page [data-company-section="purpose"] > h2 { margin-bottom: 32px; }
+
+  .page [data-company-carousel] {
+    gap: 16px !important;
+    padding-inline: var(--edge) !important;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .page [data-company-carousel]:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .page [data-company-carousel] > article,
+  .page [data-company-carousel] > a {
+    width: calc(100vw - 2 * var(--edge)) !important;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .page [data-company-card-image] { height: auto !important; aspect-ratio: 4 / 5; border-radius: 22px; }
+  .page [data-company-card-image] h3 { font-size: 28px; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; padding-inline: 24px; }
+  .page [data-company-card-image] > span[aria-hidden] > span { transform: scale(.8); }
+  .page [data-company-carousel] article > p { margin-top: 24px; font-size: 16px; line-height: 1.55; letter-spacing: -.012em; }
+  .page [data-company-carousel] article > p > strong { display: block; margin-bottom: 10px; font-size: 17px; line-height: 1.35; }
+  .page [data-company-controls] { gap: 16px; margin-top: 28px; align-items: center; }
+  .page [data-company-controls] > div { gap: 8px; }
+  .page [data-company-controls] button { width: 44px; height: 44px; flex-shrink: 0; }
+  .page [data-company-controls] > a { min-height: 44px; max-width: calc(100% - 112px); font-size: 15px; }
+
+  .page [data-company-desktop-principles] { display: none; }
+  .page [data-company-mobile-principles] { display: block; margin-top: 36px; }
+  .page [data-company-principle] { border-bottom: 1px solid var(--border); }
+  .page [data-company-principle]:first-child { border-top: 1px solid var(--border); }
+  .page [data-company-principle] > button {
+    display: flex;
+    width: 100%;
+    min-height: 68px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 20px;
+    color: var(--text-strong);
+    text-align: left;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+  .page [data-company-principle] > button > svg { flex-shrink: 0; transition: transform 520ms cubic-bezier(.32,.72,0,1); }
+  .page [data-company-principle] > button[aria-expanded="true"] > svg { transform: rotate(180deg); }
+  .page [data-company-principle-reveal] { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 520ms cubic-bezier(.32,.72,0,1); }
+  .page [data-company-principle-reveal][data-open="true"] { grid-template-rows: 1fr; }
+  .page [data-company-principle-reveal] > div { overflow: hidden; }
+  .page [data-company-principle-reveal] [role="region"] { padding: 4px 0 28px; }
+  .page [data-company-principle-icons] { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; color: #1e9b43; }
+  :global([data-theme="dark"]) .page [data-company-principle-icons] { color: #30d158; }
+  .page [data-company-principle-reveal] p { font-size: 16px; line-height: 1.55; letter-spacing: -.012em; color: var(--text-secondary); }
+
+  .page [data-company-section="reports"] { padding-block: 64px; }
+  .page [data-company-section="reports"] p { font-size: 16px; line-height: 1.5; }
+  .page [data-company-section="reports"] ul { gap: 28px 12px; padding: 28px 16px; margin-top: 28px; border-radius: 22px; }
+  .page [data-company-section="reports"] li { min-width: 0; }
+  .page [data-company-section="reports"] li a { width: 100%; min-width: 0; gap: 12px; color: #82aaff; }
+  .page [data-company-section="reports"] li a > svg { width: 36px; height: 36px; }
+  .page [data-company-section="reports"] li a > span { font-size: 13px; line-height: 1.35; min-height: 36px; }
+
+  .page [data-company-section="manifesto"] > div { padding-block: 72px 80px; }
+  .page [data-company-section="manifesto"] p { font-size: 22px; line-height: 1.35; letter-spacing: -.025em; }
+  .page [data-company-section="manifesto"] a,
+  .page [data-company-section="careers-cta"] a { min-height: 44px; margin-top: 28px; }
+  .page [data-company-section="teams"] { padding-block: 56px 72px; }
+  .page [data-company-section="teams"] h2 { max-width: 16ch; }
+  .page [data-company-section="teams"] > div > ul { margin-top: 40px; }
+  .page [data-company-section="teams"] button { padding-block: 24px; gap: 16px; }
+  .page [data-company-section="teams"] button > span:first-child { font-size: 21px; line-height: 1.2; }
+  .page [data-company-section="teams"] button > span:nth-child(2) { font-size: 16px; line-height: 1.55; }
+  .page [data-company-section="teams"] button > span:last-child { width: 28px; min-height: 28px; margin-top: 0; }
+  .page [data-company-section="teams"] li > div ul { font-size: 16px; line-height: 1.45; }
+  .page [data-company-section="teams"] li > div a { font-size: 15px; line-height: 1.45; min-height: 44px; gap: 8px; color: #82aaff; }
+  .page [data-company-section="teams"] li > div a svg { flex-shrink: 0; }
+  .page [data-company-section="careers-cta"] > div { padding-block: 80px; }
+  .page [data-company-section="careers-cta"] p { font-size: 17px; }
+  .page [data-company-section="careers-cta"] h2 { max-width: 13ch; }
+  .page [data-company-section="other-teams"] { padding-block: 64px 72px; }
+  .page [data-company-section="other-teams"] h2 { margin-bottom: 32px; }
+  .page [data-company-section="other-teams"] [data-company-carousel] > a { height: auto !important; aspect-ratio: 4 / 5; border-radius: 22px; }
+  .page [data-company-section="other-teams"] h3 { font-size: 23px; line-height: 1.15; padding: 26px 24px 0; text-wrap: balance; }
+  .page [data-company-section="other-teams"] a > span:last-child { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 20px; margin-bottom: 24px; font-size: 14px; }
+  .page [data-company-governance] { padding: 64px var(--edge); }
+  .page [data-company-governance] > svg { width: 100px; height: 100px; }
+  .page [data-company-governance] h2 { margin-top: 20px; font-size: 32px; line-height: 1.12; }
+  .page [data-company-governance] p { margin-top: 24px; font-size: 16px; line-height: 1.55; }
+}
+
+/* Small screens show the careers introduction as a readable image story, without
+   the desktop's long pinned scene or viewport-height changes as Safari's bars move. */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .page [data-company-careers-scroll] { height: auto !important; }
+  .page [data-company-careers-scene] { position: relative; height: auto; flex-direction: column; padding-top: 64px; }
+  .page [data-company-section="careers-intro"] [data-company-careers-title] { position: relative; margin-bottom: 48px; padding-inline: var(--edge); font-size: clamp(44px, 11vw, 64px); line-height: 1.08; }
+  .page [data-company-careers-photo] { width: 100% !important; height: auto !important; min-height: 400px; max-height: 760px; aspect-ratio: 4 / 5; opacity: 1 !important; border-radius: 0 !important; will-change: auto; }
+  .page [data-company-careers-caption] { top: auto !important; bottom: 36px; transform: none; padding-inline: var(--edge); opacity: 1 !important; font-size: clamp(28px, 7.5vw, 42px); line-height: 1.12; text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page [data-company-principle-reveal], .page [data-company-principle] > button > svg,
+  .page [data-company-section="teams"] [style*="transition"] { transition: none !important; }
+  .page [data-company-card-image] [style*="animation"] { animation: none !important; }
+}

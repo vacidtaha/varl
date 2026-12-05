@@ -302,7 +302,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
 
                 {view.kind === "section" && entry && (
                   <>
-                    <Link href={entry.href} onClick={() => close(false)} className={`${styles.primaryLink} ${styles.overview}`}>Explore {entry.label}</Link>
+                    <Link href={entry.href} onClick={() => close(false)} className={`${styles.primaryLink} ${styles.overview}`}>Explore {entry.label}<CaretRight className={styles.chevron} size={16} weight="regular" aria-hidden="true" /></Link>
                     <ul className={styles.primaryList}>
                       {entry.items.map((label, index) => (
                         <li key={label} className={styles.item} style={itemStyle(index)}>
@@ -329,7 +329,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
 
                 {view.kind === "topic" && entry && (
                   <>
-                    <Link href={menuItemHref(entry.href, view.label)} onClick={() => close(false)} className={`${styles.primaryLink} ${styles.overview}`}>Explore {view.label}</Link>
+                    <Link href={menuItemHref(entry.href, view.label)} onClick={() => close(false)} className={`${styles.primaryLink} ${styles.overview}`}>Explore {view.label}<CaretRight className={styles.chevron} size={16} weight="regular" aria-hidden="true" /></Link>
                     <ul className={`${styles.secondaryList} ${styles.topicList}`}>
                       {entry.perItem?.[view.label]?.map((label, index) => (
                         <li key={label} className={styles.item} style={itemStyle(index)}>

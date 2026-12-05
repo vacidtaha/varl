@@ -1,14 +1,16 @@
 .root {
+  --mobile-header-height: calc(48px + env(safe-area-inset-top, 0px));
   position: relative;
   z-index: 50;
-  height: 48px;
+  height: var(--mobile-header-height);
   transition: opacity 200ms ease;
 }
 
 .header {
   position: fixed;
   inset: 0 0 auto;
-  height: 48px;
+  height: var(--mobile-header-height);
+  padding-top: env(safe-area-inset-top, 0px);
   overflow: visible;
   color: var(--text-strong);
   background-color: var(--surface-2);
@@ -21,7 +23,7 @@
 
 .surface {
   position: fixed;
-  inset: 48px 0 0;
+  inset: var(--mobile-header-height) 0 0;
   background: var(--surface-2);
   clip-path: inset(0 0 100% 0);
   transition: clip-path 600ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -38,7 +40,8 @@
   grid-template-columns: minmax(0, 1fr) 44px 44px;
   align-items: center;
   height: 48px;
-  padding-inline: 8px;
+  padding-left: max(8px, env(safe-area-inset-left, 0px));
+  padding-right: max(8px, env(safe-area-inset-right, 0px));
   background-color: var(--surface-2);
   transition: background-color 240ms ease, color 240ms ease;
 }
@@ -142,7 +145,7 @@
 .viewport {
   position: fixed;
   z-index: 1;
-  inset: 48px 0 0;
+  inset: var(--mobile-header-height) 0 0;
   overflow: hidden;
   opacity: 0;
   transform: translateY(-6px);
@@ -169,6 +172,8 @@
   overflow-y: auto;
   overscroll-behavior-y: contain;
   padding: 48px clamp(28px, 10.25vw, 48px) max(48px, calc(env(safe-area-inset-bottom, 0px) + 24px));
+  padding-left: max(clamp(28px, 10.25vw, 48px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(28px, 10.25vw, 48px), env(safe-area-inset-right, 0px));
 }
 
 .content {

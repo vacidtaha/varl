@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Bank } from "@phosphor-icons/react/dist/ssr";
-import NewsroomIcon from "@/components/newsroom-icon";
 import SearchIcon from "@/components/icons/search";
 import { Logo } from "@/components/logo";
-import NewsRow from "@/components/news-row";
 import ValuesRow from "./values-row";
 import Principles from "./principles";
 import HowWeWork from "./how-we-work";
@@ -14,20 +12,21 @@ import CareersTeams from "./careers-teams";
 import CareersCta from "./careers-cta";
 import CareersOtherTeams from "./careers-other-teams";
 import CompanyReports from "./more-row";
+import styles from "./company.module.css";
 
 export const metadata: Metadata = { title: "Company — VARL" };
 
 export default function Company() {
   return (
-    <main className="bg-white [[data-theme=dark]_&]:bg-transparent">
+    <main className={`${styles.page} bg-white [[data-theme=dark]_&]:bg-transparent`}>
       {/* Hero: beyaz zemin; alttan yukarıya doğru sönen gri vinyet. Koyu modda aynı mantık kendi grileriyle */}
-      <section className="relative flex min-h-[480px] w-full flex-col justify-center overflow-hidden pt-[42px] max-md:min-h-0 max-md:pb-14">
+      <section data-company-hero className="relative flex min-h-[480px] w-full flex-col justify-center overflow-hidden pt-[42px] max-md:min-h-0 max-md:pb-14">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(to_top,#ededf0_0%,rgba(237,237,240,0)_55%)] [[data-theme=dark]_&]:bg-[linear-gradient(to_top,#161618_0%,rgba(22,22,24,0)_55%)]"
         />
         {/* Sayfa içi arama: hero'nun üst kısmında, başlıkla aynı sol hizada; başlık yerinden oynamaz */}
-        <div className="absolute inset-x-0 top-[calc(42px+24px)] mx-auto w-full max-w-[1040px] px-8 pl-[72px] max-md:static max-md:mt-6 max-md:px-5">
+        <div data-company-search className="absolute inset-x-0 top-[calc(42px+24px)] mx-auto w-full max-w-[1040px] px-8 pl-[72px] max-md:static max-md:mt-6 max-md:px-5">
           <label className="flex h-[40px] w-[320px] items-center gap-2.5 max-md:w-full rounded-[10px] border border-border bg-white/70 px-3.5 text-[14px] text-text-tertiary focus-within:border-text-tertiary [[data-theme=dark]_&]:bg-black/20">
             <SearchIcon size={15} strokeWidth={1.6} className="shrink-0" />
             <input
@@ -39,7 +38,7 @@ export default function Company() {
           </label>
         </div>
         {/* Footer genişliğinde: solda iki satırlı başlık, sağda VARL logosu (header'daki yazı logosu, büyük) */}
-        <div className="relative mx-auto flex w-full max-w-[1040px] items-center justify-between px-8 pr-[72px] pl-[72px] max-md:mt-10 max-md:flex-col-reverse max-md:items-start max-md:gap-10 max-md:px-5">
+        <div data-company-hero-inner className="relative mx-auto flex w-full max-w-[1040px] items-center justify-between px-8 pr-[72px] pl-[72px] max-md:mt-10 max-md:flex-col-reverse max-md:items-start max-md:gap-10 max-md:px-5">
           {/* Bağlantı mutlak konumlu: blok yüksekliğine katılmaz, başlık logoyla aynı hizada kalır */}
           <div className="relative">
             <h1 className="text-[44px] font-medium leading-[1.05] tracking-[-0.03em] text-text-strong max-md:text-[36px]">
@@ -49,6 +48,7 @@ export default function Company() {
             </h1>
             <Link
               href="/company/governance"
+              data-company-hero-link
               className="group absolute top-full left-0 mt-5 inline-flex items-center gap-1 text-[15px] font-medium text-blue"
             >
               Explore governance
@@ -90,16 +90,12 @@ export default function Company() {
       {/* Diğer takımlar: dikey fotoğraf kartları */}
       <CareersOtherTeams />
 
-      {/* Newsroom: en altta; ana sayfadaki kart sırası, beyaz zeminde gri kartlar */}
-      <section className="pt-16 pb-16">
-        <NewsRow title="Newsroom" cards="grey" icon={<NewsroomIcon />} />
-      </section>
-
       {/* Governance bandı: ana sayfadaki Company bandının aynısı, farklı renk — 170° tek çizgisel gradyan
           (turkuaz → mavi → çivit → lacivert), ortada 144px ince kurum (Bank) simgesi; içerik hafif yukarıda. Bandın tamamı Governance'a gider */}
       <Link
         href="/company/governance"
         aria-label="Governance"
+        data-company-governance
         className="flex flex-col items-center px-8 pt-10 pb-[72px] text-center text-white"
         style={{ background: "linear-gradient(170deg, #5fd0d6 0%, #2f9fd9 10%, #2a4fc2 50%, #1a2a7a 100%)" }}
       >

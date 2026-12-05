@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   // Paylaşım görseli: src/app/opengraph-image.png (1200×630) Next tarafından otomatik og:image / twitter:image olur
-  twitter: { card: "summary_large_image", title: "VARL", site: "@varl" },
+  twitter: { card: "summary_large_image", title: "VARL", site: "@varllabs" },
 };
 
 // Alttaki sabit ülke/bölge şeridi: şimdilik kapalı

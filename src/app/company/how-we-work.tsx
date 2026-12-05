@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCompanyCarousel } from "./use-company-carousel";
 import { ArrowUpRight, CaretLeft, CaretRight } from "@phosphor-icons/react";
 import Link from "next/link";
 import Image from "next/image";
@@ -68,51 +68,14 @@ const cards: Card[] = [
  * her kartın altında kalın giriş + açıklama. Yatay kayar, altta solda bağlantı, sağda oklar.
  */
 export default function HowWeWork() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      setAtStart(el.scrollLeft <= 1);
-      setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  // Purpose ile aynı kaydırma: sağ ok sona, sol ok başa; kendi zamanlamamızla (ease-in-out, ~1 sn)
-  const page = (dir: 1 | -1) => {
-    const el = ref.current;
-    if (!el) return;
-    const from = el.scrollLeft;
-    const to = dir === 1 ? el.scrollWidth - el.clientWidth : 0;
-    const dist = to - from;
-    if (Math.abs(dist) < 1) return;
-    const dur = Math.min(1100, 600 + Math.abs(dist) * 0.35);
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / dur);
-      el.scrollLeft = from + dist * ease(t);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  const { ref, id, atStart, atEnd, page } = useCompanyCarousel();
 
   const arrow =
     "flex h-10 w-10 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-opacity duration-200 disabled:cursor-default disabled:opacity-35 enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]";
 
   return (
-    <section aria-labelledby="how-heading" className="bg-[#f5f5f7] py-20 [[data-theme=dark]_&]:bg-[#1d1d1f]">
-      <div style={{ paddingInline: SIDE }}>
+    <section data-company-section="how" aria-labelledby="how-heading" className="bg-[#f5f5f7] py-20 [[data-theme=dark]_&]:bg-[#1d1d1f]">
+      <div data-company-intro style={{ paddingInline: SIDE }}>
         <h2 id="how-heading" className="text-[40px] font-semibold leading-none tracking-[-0.03em] text-text-strong max-md:text-[32px]">
           How We Work
         </h2>
@@ -128,12 +91,17 @@ export default function HowWeWork() {
 
       <div
         ref={ref}
+        id={id}
+        tabIndex={0}
+        aria-label="How we work"
+        data-company-carousel
         className="flex items-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ gap: GAP, paddingLeft: SIDE, paddingRight: 24 }}
       >
         {cards.map((c) => (
           <article key={c.key} className="shrink-0" style={{ width: c.wide ? "min(720px, 84vw)" : "min(420px, 84vw)" }}>
             <div
+              data-company-card-image
               className="relative flex flex-col items-center justify-end overflow-hidden rounded-[28px] bg-[#c9c9ce] text-center text-white [[data-theme=dark]_&]:bg-[#3a3a3c]"
               style={{ height: `min(${H}px, 112vw)` }}
             >
@@ -153,7 +121,7 @@ export default function HowWeWork() {
         ))}
       </div>
 
-      <div className="mt-10 flex items-center justify-between" style={{ paddingInline: SIDE }}>
+      <div data-company-controls className="mt-10 flex items-center justify-between" style={{ paddingInline: SIDE }}>
         <Link
           href="/company/how-we-work"
           className="group flex items-center gap-1 text-[15px] font-medium tracking-[-0.01em] text-blue"
@@ -167,10 +135,10 @@ export default function HowWeWork() {
           />
         </Link>
         <div className="flex gap-3">
-          <button type="button" onClick={() => page(-1)} disabled={atStart} aria-label="Previous" className={arrow}>
+          <button type="button" onClick={() => page(-1)} disabled={atStart} aria-label="Previous approach" aria-controls={id} className={arrow}>
             <CaretLeft size={16} weight="bold" />
           </button>
-          <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={arrow}>
+          <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next approach" aria-controls={id} className={arrow}>
             <CaretRight size={16} weight="bold" />
           </button>
         </div>

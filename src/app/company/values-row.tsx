@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCompanyCarousel } from "./use-company-carousel";
 import { ArrowUpRight, CaretLeft, CaretRight } from "@phosphor-icons/react";
 import Link from "next/link";
 import Image from "next/image";
@@ -125,52 +125,14 @@ const cards: Card[] = [
  * her kartın altında kalın giriş + açıklama. Yatay kayar, altta sağda oklar.
  */
 export default function ValuesRow() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      setAtStart(el.scrollLeft <= 1);
-      setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  // Oklar: sağ ok sıranın sonuna (son kart tamamen görünür), sol ok başa. Tarayıcının "smooth" kaydırması
-  // Safari'de çok hızlı; bu yüzden kendi zamanlamamızla (Apple ease-in-out, ~1 sn) sürüyoruz
-  const page = (dir: 1 | -1) => {
-    const el = ref.current;
-    if (!el) return;
-    const from = el.scrollLeft;
-    const to = dir === 1 ? el.scrollWidth - el.clientWidth : 0;
-    const dist = to - from;
-    if (Math.abs(dist) < 1) return;
-    const dur = Math.min(1100, 600 + Math.abs(dist) * 0.35);
-    const ease = (t: number) =>
-      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // ease-in-out cubic
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / dur);
-      el.scrollLeft = from + dist * ease(t);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  const { ref, id, atStart, atEnd, page } = useCompanyCarousel();
 
   const arrow =
     "flex h-10 w-10 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-opacity duration-200 disabled:cursor-default disabled:opacity-35 enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]";
 
   return (
     <section
+      data-company-section="purpose"
       aria-labelledby="purpose-heading"
       className="bg-[#f5f5f7] py-20 [[data-theme=dark]_&]:bg-[#1d1d1f]"
     >
@@ -183,6 +145,10 @@ export default function ValuesRow() {
       </h2>
       <div
         ref={ref}
+        id={id}
+        tabIndex={0}
+        aria-label="Our purpose"
+        data-company-carousel
         className="flex items-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{
           gap: GAP,
@@ -199,6 +165,7 @@ export default function ValuesRow() {
             {/* Kart */}
             {c.typo ? (
               <div
+                data-company-card-image
                 className="relative flex flex-col items-center overflow-hidden rounded-[28px] px-8 py-9 text-center text-white"
                 style={{ height: `min(${H}px, 112vw)`, background: TYPE_BG }}
               >
@@ -232,6 +199,7 @@ export default function ValuesRow() {
               </div>
             ) : c.art ? (
               <div
+                data-company-card-image
                 className="relative flex flex-col items-center overflow-hidden rounded-[28px] text-center text-white"
                 style={{ height: `min(${H}px, 112vw)`, background: "#ff2f6a" }}
               >
@@ -253,6 +221,7 @@ export default function ValuesRow() {
               </div>
             ) : (
               <div
+                data-company-card-image
                 className="relative flex flex-col items-center justify-end overflow-hidden rounded-[28px] bg-[#c9c9ce] text-center text-white [[data-theme=dark]_&]:bg-[#3a3a3c]"
                 style={{ height: `min(${H}px, 112vw)` }}
               >
@@ -290,6 +259,7 @@ export default function ValuesRow() {
 
       {/* Alt satır: solda "Read our purpose" bağlantısı, sağda oklar (Newsroom ile aynı düzen) */}
       <div
+        data-company-controls
         className="mt-10 flex items-center justify-between"
         style={{ paddingInline: SIDE }}
       >
@@ -310,7 +280,7 @@ export default function ValuesRow() {
             type="button"
             onClick={() => page(-1)}
             disabled={atStart}
-            aria-label="Previous"
+            aria-label="Previous purpose" aria-controls={id}
             className={arrow}
           >
             <CaretLeft size={16} weight="bold" />
@@ -319,7 +289,7 @@ export default function ValuesRow() {
             type="button"
             onClick={() => page(1)}
             disabled={atEnd}
-            aria-label="Next"
+            aria-label="Next purpose" aria-controls={id}
             className={arrow}
           >
             <CaretRight size={16} weight="bold" />

@@ -29,7 +29,7 @@ const reports: { label: string; icon: Icon }[] = [
  */
 export default function CompanyReports() {
   return (
-    <section className="bg-black py-24 text-white max-md:py-16">
+    <section data-company-section="reports" className="bg-black py-24 text-white max-md:py-16">
       {/* Company reports: footer genişliğinde tek panel */}
       <div
         className="mx-auto"

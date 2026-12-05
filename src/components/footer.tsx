@@ -9,7 +9,7 @@ import styles from "./footer.module.css";
 import { Wordmark } from "./wordmark";
 
 const socials = [
-  { href: "https://x.com/varl", label: "X", Icon: XLogo },
+  { href: "https://x.com/varllabs", label: "X (@varllabs)", Icon: XLogo },
   { href: "https://youtube.com/@varl", label: "YouTube", Icon: YoutubeLogo },
 ];
 

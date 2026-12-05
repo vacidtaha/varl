@@ -67,7 +67,7 @@ export default function CareersTeams() {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section aria-labelledby="teams-heading" className="bg-black pt-24 pb-36 text-white">
+    <section data-company-section="teams" aria-labelledby="teams-heading" className="bg-black pt-24 pb-36 text-white">
       {/* Newsroom ile aynı hiza */}
       <div className="mx-auto w-[min(976px,100vw-2*var(--edge))]">
         <h2 id="teams-heading" className="max-w-[640px] text-[48px] font-semibold leading-[1.12] tracking-[-0.028em] max-md:text-[34px]">
@@ -96,7 +96,7 @@ export default function CareersTeams() {
                   </span>
                 </button>
                 {/* Açılan kısım: rol aileleri, açıklama sütununun hizasında */}
-                <div className="grid" style={{ gridTemplateRows: on ? "1fr" : "0fr", transition: `grid-template-rows 520ms ${EASE}` }}>
+                <div className="grid" aria-hidden={!on} inert={!on} style={{ gridTemplateRows: on ? "1fr" : "0fr", transition: `grid-template-rows 520ms ${EASE}` }}>
                   <div className="overflow-hidden">
                     <div
                       className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)_auto] gap-x-12 pb-11 max-md:grid-cols-1 max-md:pb-8"

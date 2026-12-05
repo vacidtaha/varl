@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Heart } from "@phosphor-icons/react/dist/ssr";
 import HeroTitle from "@/components/hero-title";
 import HeroCopy from "./hero-copy";
+import HeroViewport from "./hero-viewport";
 import DigitalTwin from "./digital-twin";
 import KnowingRow from "./knowing-row";
 import LifeCards from "./life-cards";
@@ -14,6 +15,9 @@ import styles from "./human.module.css";
 
 export const metadata: Metadata = { title: "Human — VARL" };
 
+// Human is edge-to-edge; safe areas are handled by the header and opening content.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+
 // Kalp atışı ritmi: tık–tık, hafif es, tık–tık. Dört kalp aynı döngüyü izler; her biri kendi gecikmesiyle vurur
 const BEAT_MS = 6000; // döngü: her vuruş ~3 sn'de açılıp söner; iki çift, çiftler 3 sn arayla
 const BEAT_DELAYS = [0, 800, 3000, 3800]; // çift içi 0,8 sn, çiftler arası ~2,2 sn es
@@ -22,8 +26,8 @@ export default function Human() {
   return (
     <main className={`${styles.page} bg-white pb-6 [[data-theme=dark]_&]:bg-black`}>
       {/* Hero: header'ın (48px) altına uzanır — header bu sayfada "hero" temasında (header-data.ts), en üstte şeffaf */}
-      <section className="-mt-[48px]">
-        <div
+      <section className={`${styles.heroSection} -mt-[48px]`}>
+        <HeroViewport
           className={`${styles.hero} relative h-[108svh] w-full overflow-hidden rounded-b-[40px]`}
           // Zemin: #ff0a54; yukarı doğru çok hafif açılır
           style={{
@@ -73,6 +77,7 @@ export default function Human() {
               </p>
             </div>
           </HeroTitle>
+          <span className={styles.openingEnd} data-human-opening-end aria-hidden="true" />
 
           {/* Altta: başlık + açıklama, ortada; kaydırırken hafif yukarı çıkar */}
           <HeroCopy className={`${styles.heroCopy} absolute inset-x-0 bottom-40 mx-auto max-w-[780px] text-center text-white max-md:bottom-16 max-md:px-6 [text-shadow:0_1px_2px_rgba(0,0,0,0.12)]`}>
@@ -90,7 +95,7 @@ export default function Human() {
               matters is making more of life possible.
             </p>
           </HeroCopy>
-        </div>
+        </HeroViewport>
       </section>
 
       {/* Bilmek başka, değiştirebilmek başka: dört fotoğraf kartıyla kayan sıra */}
