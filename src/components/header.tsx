@@ -17,7 +17,7 @@ import {
   type Section,
 } from "@/components/header-data";
 
-const BAR_HEIGHT = 52;
+const BAR_HEIGHT = 48;
 
 // Açılan panelin iç ölçüleri
 const PANEL_PAD_TOP = 36;
@@ -332,19 +332,19 @@ export default function Header() {
       >
         {/* Üst şerit */}
         <div
-          className="flex w-full items-center justify-center gap-10 px-5"
+          className="flex w-full items-center justify-center gap-9 px-5"
           style={{ height: BAR_HEIGHT }}
         >
           <Link href="/" aria-label="VARL" className="flex items-center">
             <Logo />
           </Link>
-          <nav className="flex items-center gap-9">
+          <nav className="flex items-center gap-8">
             {menu.map((m) => (
               <Link
                 key={m.href}
                 href={m.href}
                 onMouseEnter={() => show(m.href)}
-                className="relative text-[14px] font-normal text-text-secondary transition-colors duration-[240ms] [-webkit-text-stroke:0.1px_currentColor] [[data-tinted]_&]:text-white"
+                className="relative text-[13px] font-normal text-text-secondary transition-colors duration-[240ms] [-webkit-text-stroke:0.1px_currentColor] [[data-tinted]_&]:text-white"
               >
                 {m.label}
                 {/* Menüsü açıkken yanında beliren ok; yerleşimi kaydırmaz */}
@@ -370,7 +370,7 @@ export default function Header() {
               }}
               className="flex cursor-pointer items-center text-text-secondary transition-colors duration-[240ms] [[data-tinted]_&]:text-white"
             >
-              <SearchIcon size={17} strokeWidth={1.5} />
+              <SearchIcon size={16} strokeWidth={1.5} />
             </button>
           </nav>
         </div>

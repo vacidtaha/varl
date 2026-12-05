@@ -20,8 +20,8 @@ const BEAT_DELAYS = [0, 800, 3000, 3800]; // çift içi 0,8 sn, çiftler arası 
 export default function Human() {
   return (
     <main className="bg-white pb-6 [[data-theme=dark]_&]:bg-black">
-      {/* Hero: header'ın (52px) altına uzanır — header bu sayfada "hero" temasında (header-data.ts), en üstte şeffaf */}
-      <section className="-mt-[52px]">
+      {/* Hero: header'ın (48px) altına uzanır — header bu sayfada "hero" temasında (header-data.ts), en üstte şeffaf */}
+      <section className="-mt-[48px]">
         <div
           className="relative h-[108svh] w-full overflow-hidden rounded-b-[40px]"
           // Zemin: #ff0a54; yukarı doğru çok hafif açılır

@@ -3,24 +3,24 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Artificial Intelligence — VARL",
   description:
-    "VARL is developing AI models and tools for people to learn, create, and build — in research and everyday life.",
+    "VARL is working toward a single, safe superintelligence: one model that can keep learning, making discoveries, and expanding what people can do.",
 };
 
 const areas = [
   {
     id: "ai-for-everyone",
     title: "AI for Everyone",
-    text: "AI should be useful beyond the lab. We’re developing tools people can use to learn, create, and work through everyday problems, with capabilities that feel clear and approachable.",
+    text: "Intelligence should expand what people can do. We’re working to make the capabilities of one general intelligence useful in everyday life, and available to people wherever they are.",
   },
   {
     id: "models",
-    title: "Models",
-    text: "We’re building models for our research and for the wider world. We plan to publish models so people can use them, explore their capabilities, and build new things with them.",
+    title: "The Model",
+    text: "We’re pursuing a model that can develop new understanding across disciplines and continue its own development. Safety is part of that ambition, built into how its capabilities grow.",
   },
   {
     id: "developer-tools",
     title: "Developer Tools",
-    text: "We’re developing ways for builders to bring our models into their own applications. Tools and documentation that make it easier to turn an idea into something people can use.",
+    text: "We want others to build with this intelligence. Our work includes tools that will let people bring the model’s capabilities into their own applications and create things we haven’t imagined.",
   },
 ];
 
@@ -38,9 +38,10 @@ export default function ArtificialIntelligence() {
             For everyone.
           </h1>
           <p className="mt-8 max-w-[680px] text-[17px] leading-relaxed text-text-secondary md:text-[19px]">
-            We’re developing AI for the things people want to learn, create, and
-            do. Alongside the models behind our research, we’re building models
-            and tools for everyday life.
+            We’re working toward a single, safe superintelligence. One model
+            that can learn beyond what we teach it, make discoveries, and
+            continue its own development. Our ambition is the last model we
+            need to build—and new possibilities for everyone.
           </p>
         </section>
 

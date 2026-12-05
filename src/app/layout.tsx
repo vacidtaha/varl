@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* Ülke/bölge şeridi şimdilik pasif (REGION_BANNER=true ile açılır); açıkken alt boşluk 84px */}
       <body className={`min-h-full flex flex-col ${REGION_BANNER ? "pb-[84px]" : ""}`}>
-        {/* Masaüstü header md ve üstü; mobil header md altı. İkisi de 52px şerit; sayfa boşluğu header yüksekliğini izler */}
+        {/* Masaüstü header md ve üstü; mobil header md altı. İkisi de 48px şerit; sayfa boşluğu header yüksekliğini izler */}
         <div className="hidden md:block">
           <Header />
         </div>

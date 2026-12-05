@@ -189,10 +189,10 @@ export default function PublicationsBrowser({ papers }: { papers: Paper[] }) {
         {/* En solda boş dikey şerit */}
         <div
           aria-hidden="true"
-          className="sticky top-[52px] h-[calc(100vh-52px)] w-[56px] shrink-0 border-r border-border"
+          className="sticky top-[48px] h-[calc(100vh-48px)] w-[56px] shrink-0 border-r border-border"
         />
         {/* Kenar çubuğu */}
-        <aside className="sticky top-[52px] flex h-[calc(100vh-52px)] w-[560px] shrink-0 flex-col border-r border-border bg-[#f5f5f7] [[data-theme=dark]_&]:bg-[#1d1d1f]">
+        <aside className="sticky top-[48px] flex h-[calc(100vh-48px)] w-[560px] shrink-0 flex-col border-r border-border bg-[#f5f5f7] [[data-theme=dark]_&]:bg-[#1d1d1f]">
           <div ref={boxRef} className="px-10 pt-10 pb-5">
             <div className="flex items-start gap-2.5">
               {/* Filtre alanı (Apple Developer Documentation): tek yuvarlatılmış kutu; odaklanınca içinde, giriş
@@ -300,7 +300,7 @@ export default function PublicationsBrowser({ papers }: { papers: Paper[] }) {
         </aside>
 
         {/* Okuyucu ya da sade boş durum */}
-        <section className="h-[calc(100vh-52px)] min-w-0 flex-1">
+        <section className="h-[calc(100vh-48px)] min-w-0 flex-1">
           {selected ? (
             <PdfViewer
               key={selected.slug}

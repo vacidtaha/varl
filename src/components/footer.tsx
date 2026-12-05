@@ -213,7 +213,7 @@ export default function Footer() {
       <div className={styles.navigation}>
         <div className={styles.inner}>
           <div className={styles.layout}>
-            <Link href="/" aria-label="VARL home" className={styles.wordmark}>V&amp;v</Link>
+            <Link href="/" aria-label="VARL home" className={styles.wordmark}>VARL</Link>
             <nav aria-label="Footer" className={styles.nav}>
               <FooterNavigation groups={groups} />
             </nav>

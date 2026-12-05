@@ -30,40 +30,33 @@ const accents: Record<string, string> = {
   Space: "#7a3cff",
 };
 
-// Bant metinleri: başlık = alan adı, açıklama, bağlantı; sol/sağ yerleşim
-const copy: Record<string, { text: string; side: "left" | "right" }> = {
+// Bant metinleri: alan adı, açıklama ve bağlantı. Yerleşim menü sırasından türetilir.
+const copy: Record<string, { text: string }> = {
   Human: {
-    side: "left",
     text:
       "Your body is uniquely yours. The way we understand it should be, too. We look at human biology as a whole, from genes and cells to organs and the signals that change over time, to understand what makes you who you are. Our goal isn’t only to see what’s happening today, but to better understand the problems that still have no answers, make them solvable, and push the boundaries of what may be possible for the human body.",
   },
   AI: {
-    side: "right",
     text:
-      "Intelligence can open new possibilities for everyone. We’re developing AI that people can use to learn, create, work, and solve problems. Alongside the models behind our research, we’re building models and tools for everyday life, and a foundation for others to build on.",
+      "We’re working toward a single, safe superintelligence. One model that can learn across fields, make discoveries, and continue its own development. Our goal is the last model we need to build: an intelligence that can keep advancing, help solve problems beyond our reach, and bring new possibilities to everyday life.",
   },
   Energy: {
-    side: "right",
     text:
       "Energy powers almost everything we do. But producing it still asks too much of the world around us. We’re pursuing something better. Abundant, dependable energy with far fewer compromises. From fusion to the systems that can make it useful at scale, we’re taking on one of humanity’s oldest limits. For a future where energy is no longer defined by scarcity, dependence, or constant tradeoffs.",
   },
   Water: {
-    side: "left",
     text:
       "Water makes life possible. But access to clean, reliable water is still harder than it should be in too many places. We believe that can change. We’re developing better ways to purify, reuse, and recover water from sources we can’t fully rely on today. The goal is simple. Wherever you are, water shouldn’t be the limit.",
   },
   Food: {
-    side: "right",
     text:
       "Good food can feel simple. Growing enough of it for billions of people isn’t. We’re finding ways to grow more with less water, less land, and less energy. From how plants grow to how food is produced, we’re rethinking the whole system. Because growing more shouldn’t have to mean taking more from the world.",
   },
   Earth: {
-    side: "left",
     text:
       "Earth is our home. But the systems that keep it livable are under strain. We’re developing new ways to build more resilient cities, healthier ecosystems, and infrastructure that uses resources more wisely. Because moving forward shouldn’t mean leaving the planet we live on behind.",
   },
   Space: {
-    side: "right",
     text:
       "Curiosity has no boundary. Neither should we. We’re developing new ways to understand the universe, our own world, and everything we still don’t know between them. Because sometimes the most important answers come from looking farther.",
   },
@@ -126,48 +119,51 @@ export default function Work() {
         </div>
       </section>
 
-      {/* Alan bantları: her biri hero'dan biraz uzun, aralarında 12px */}
+      {/* Alan bantları: sıra değişse de yazı ve simge her bantta yer değiştirir. */}
       <section className="mt-3 flex flex-col gap-3 px-3">
-        {work.items.map((item) => (
-          <div
-            key={item}
-            id={slug(item)}
-            // Deneme: gri zemin; renk sadece simgede
-            // overflow-clip (hidden değil): hidden bir kaydırma kabı oluşturur ve view() zaman çizelgesini banda bağlar
-            className="relative flex h-[700px] w-full flex-col items-start justify-center overflow-clip rounded-[28px] bg-[#f5f5f7] px-[330px] text-left [[data-theme=dark]_&]:bg-[#1d1d1f]"
-          >
-            {/* Metnin karşı tarafında, boş yarının ortasında, zeminden biraz koyu dolu simge */}
-            {(() => {
-              const Glyph = icons[item];
-              return (
+        {work.items.map((item, index) => {
+          const Glyph = icons[item];
+          const textOnRight = index % 2 === 1;
+          return (
+            <div
+              key={item}
+              id={slug(item)}
+              // overflow-clip, view() animasyonunun sayfa kaydırmasını izlemesini korur.
+              className="overflow-clip rounded-[28px] bg-[#f5f5f7] text-left [[data-theme=dark]_&]:bg-[#1d1d1f]"
+            >
+              <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-6 py-14 md:min-h-[700px] md:grid-cols-2 md:gap-12 md:px-12 md:py-20 lg:gap-20 lg:px-16">
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-y-0 flex w-1/2 items-center justify-center ${copy[item]?.side === "right" ? "left-0" : "right-0"}`}
+                  className={`flex min-w-0 items-center justify-center ${textOnRight ? "md:order-1" : "md:order-2"}`}
                   style={{ color: accents[item] }}
                 >
-                  <Glyph weight="fill" size={340} className={`${reveal(item, "reveal-icon")} ${tilt[item] ?? ""}`} />
-                </span>
-              );
-            })()}
-            {copy[item] && (
-              <div className={`${reveal(item, "reveal")} ${copy[item].side === "right" ? "ml-auto" : ""}`}>
-                <h2 className="text-[72px] font-semibold leading-none tracking-[-0.04em] text-text-strong">{item}</h2>
-                <p className="mt-6 max-w-[480px] text-[16px] font-[350] leading-snug text-text-secondary">{copy[item].text}</p>
-                <Link
-                  href={`/work/${slug(item)}`}
-                  className="group mt-6 flex items-center gap-1 text-[15px] font-medium text-blue"
-                >
-                  Explore {item}
-                  <ArrowUpRight
-                    size={14}
-                    weight="bold"
-                    className="transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.6,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  <Glyph
+                    weight="fill"
+                    size={340}
+                    className={`h-[200px] w-[200px] shrink-0 sm:h-[240px] sm:w-[240px] md:h-[280px] md:w-[280px] lg:h-[340px] lg:w-[340px] ${reveal(item, "reveal-icon")} ${tilt[item] ?? ""}`}
                   />
-                </Link>
+                </span>
+                {copy[item] && (
+                  <div className={`mx-auto w-full min-w-0 max-w-[480px] md:mx-0 ${reveal(item, "reveal")} ${textOnRight ? "md:order-2 md:justify-self-end" : "md:order-1 md:justify-self-start"}`}>
+                    <h2 className="text-[40px] font-semibold leading-none tracking-[-0.04em] text-text-strong md:text-[56px] lg:text-[72px]">{item}</h2>
+                    <p className="mt-6 text-[16px] font-[350] leading-[1.55] text-text-secondary md:leading-snug">{copy[item].text}</p>
+                    <Link
+                      href={`/work/${slug(item)}`}
+                      className="group mt-6 flex items-center gap-1 text-[15px] font-medium text-blue"
+                    >
+                      Explore {item}
+                      <ArrowUpRight
+                        size={14}
+                        weight="bold"
+                        className="transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.6,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </Link>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </section>
 
     </main>

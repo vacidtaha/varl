@@ -30,7 +30,7 @@ export const menu: MenuEntry[] = [
         "Organ & Tissue Restoration",
         "Rare & Complex Disease",
       ],
-      AI: ["AI for Everyone", "Models", "Developer Tools"],
+      AI: ["AI for Everyone", "The Model", "Developer Tools"],
       Energy: [
         "Energy Generation",
         "Energy Storage",
@@ -127,7 +127,7 @@ const researchAnchors: Record<string, string> = {
 
 export function menuItemHref(base: string, label: string): string {
   const item = slug(label);
-  if (base === "/work/ai") return `${base}#${item}`;
+  if (base === "/work/ai") return `${base}#${item === "the-model" ? "models" : item}`;
   const anchor = base === "/research" ? researchAnchors[item] : undefined;
   return anchor ? "/research#" + anchor : base + "/" + item;
 }

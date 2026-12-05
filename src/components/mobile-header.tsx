@@ -8,7 +8,7 @@ import SearchIcon from "@/components/icons/search";
 import { Logo } from "@/components/logo";
 import { headerThemeFor, menu, menuItemHref, quickLinks, search, slug } from "@/components/header-data";
 
-const BAR = 52; // masaüstüyle aynı şerit yüksekliği (sayfa üst boşlukları buna göre)
+const BAR = 48; // masaüstüyle aynı şerit yüksekliği (sayfa üst boşlukları buna göre)
 const EASE = "cubic-bezier(0.4, 0, 0.6, 1)";
 const OPEN_MS = 480; // Apple mobil globalnav: panel 0.48s açılır
 const ITEM_MS = 320; // öğe belirme süresi (masaüstü paneliyle aynı)
@@ -20,7 +20,7 @@ const SEARCH = "__search";
 type View = "root" | string;
 
 /**
- * Mobil header (Apple globalnav mobil modeli). Kapalıyken 52px şerit: solda iki çizgili menü düğmesi, ortada
+ * Mobil header (Apple globalnav mobil modeli). Kapalıyken 48px şerit: solda iki çizgili menü düğmesi, ortada
  * logo, sağda arama. Açılınca header tüm ekranı kaplar; çizgiler X'e döner. İçerik kademeli (drill-down):
  * önce yalnızca Work / Research / Company; birine dokununca liste söner ve o menünün öğeleri
  * masaüstü panelindeki gibi üstten alta kademeli belirir; üstte geri oku. Arama simgesi arama görünümünü açar.
