@@ -84,39 +84,83 @@ function MobileNavigation({ pathname }: { pathname: string }) {
 
   useEffect(() => {
     if (!surface) return;
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const outside = Array.from(document.querySelectorAll<HTMLElement>("main, footer"));
     const wasInert = outside.map((element) => element.inert);
     outside.forEach((element) => { element.inert = true; });
 
+    // Keep the document's scroll viewport intact; contain gestures in the menu.
+    const canScroll = (target: EventTarget | null, delta: number) => {
+      const container = scroller.current;
+      if (!container || !(target instanceof Node) || !container.contains(target) || container.closest("[inert]")) return false;
+      const limit = Math.max(0, container.scrollHeight - container.clientHeight);
+      return delta > 0 ? container.scrollTop < limit - 1 : container.scrollTop > 1;
+    };
+    let touchY: number | null = null;
+    const onTouchStart = (event: TouchEvent) => {
+      touchY = event.touches.length === 1 ? event.touches[0].clientY : null;
+    };
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length !== 1) {
+        touchY = null;
+        return;
+      }
+      const nextY = event.touches[0].clientY;
+      const delta = touchY === null ? 0 : touchY - nextY;
+      touchY = nextY;
+      if (delta === 0 || event.defaultPrevented) return;
+      if (!canScroll(event.target, delta) && event.cancelable) event.preventDefault();
+    };
+    const onWheel = (event: WheelEvent) => {
+      // Control-wheel is a pinch gesture on trackpads; horizontal input is not a vertical scroll.
+      if (event.ctrlKey || event.deltaY === 0 || event.defaultPrevented) return;
+      if (!canScroll(event.target, event.deltaY) && event.cancelable) event.preventDefault();
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         close();
         return;
       }
-      if (event.key !== "Tab" || !header.current) return;
-      const focusable = Array.from(header.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled])")).filter((element) =>
-        element.tabIndex >= 0 && element.getClientRects().length > 0 && !element.closest('[inert], [aria-hidden="true"]') && getComputedStyle(element).visibility !== "hidden",
-      );
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (!first) {
-        event.preventDefault();
-        header.current.focus();
-      } else if (event.shiftKey && (document.activeElement === first || !header.current.contains(document.activeElement))) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !header.current.contains(document.activeElement))) {
-        event.preventDefault();
-        first.focus();
+      if (event.key === "Tab") {
+        if (!header.current) return;
+        const focusable = Array.from(header.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled]), input:not([disabled])")).filter((element) =>
+          element.tabIndex >= 0 && element.getClientRects().length > 0 && !element.closest('[inert], [aria-hidden="true"]') && getComputedStyle(element).visibility !== "hidden",
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first) {
+          event.preventDefault();
+          header.current.focus();
+        } else if (event.shiftKey && (document.activeElement === first || !header.current.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !header.current.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+        return;
       }
+      if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+      if (event.key === " " && target?.closest('button, [role="button"]')) return;
+      if (!["PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown", " "].includes(event.key)) return;
+      event.preventDefault();
+      const container = scroller.current;
+      if (!container || container.closest("[inert]")) return;
+      const page = container.clientHeight * 0.85;
+      const delta = event.key === "ArrowUp" ? -40 : event.key === "ArrowDown" ? 40 : event.key === "PageUp" || (event.key === " " && event.shiftKey) ? -page : page;
+      container.scrollTop = event.key === "Home" ? 0 : event.key === "End" ? container.scrollHeight : container.scrollTop + delta;
     };
+    document.addEventListener("touchstart", onTouchStart, { passive: true, capture: true });
+    document.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+    document.addEventListener("wheel", onWheel, { passive: false, capture: true });
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = oldOverflow;
       outside.forEach((element, index) => { element.inert = wasInert[index]; });
+      document.removeEventListener("touchstart", onTouchStart, true);
+      document.removeEventListener("touchmove", onTouchMove, true);
+      document.removeEventListener("wheel", onWheel, true);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [surface, close]);
@@ -215,7 +259,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
         aria-label={surface ? title : undefined}
         tabIndex={-1}
       >
-        <div className={styles.surface} aria-hidden="true" />
+        {surface && <div className={styles.surface} aria-hidden="true" />}
         <div className={styles.bar}>
           <div className={styles.brandSlot}>
             <Link href="/" onClick={() => close(false)} aria-label="VARL" className={styles.logo}><Logo /></Link>
@@ -228,7 +272,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
           </button>
         </div>
 
-        <nav id={panelId} aria-label="Mobile navigation" className={styles.viewport} aria-hidden={!open} inert={!open}>
+        {surface && <nav id={panelId} aria-label="Mobile navigation" className={styles.viewport} aria-hidden={!open} inert={!open}>
           <div ref={scroller} className={styles.scrollArea}>
             {stack.length > 1 && (
               <div className={styles.backRow}>
@@ -322,7 +366,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
               </div>
             </div>
           </div>
-        </nav>
+        </nav>}
       </header>
     </div>
   );

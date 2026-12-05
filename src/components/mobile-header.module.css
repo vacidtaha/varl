@@ -9,7 +9,7 @@
   position: fixed;
   inset: 0 0 auto;
   height: 48px;
-  overflow: hidden;
+  overflow: visible;
   color: var(--text-strong);
   background-color: var(--surface-2);
 }
@@ -18,24 +18,12 @@
   background-color: #ff2f6a;
 }
 
-.header[data-surface="true"] {
-  height: 100dvh;
-  /* The animated surface paints the open panel; keep its reveal visible. */
-  background-color: transparent;
-}
-
 .surface {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 100dvh;
+  position: fixed;
+  inset: 48px 0 0;
   background: var(--surface-2);
-  clip-path: inset(0 0 calc(100% - 48px) 0);
-  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
   transition: clip-path 600ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.header[data-surface="true"] .surface {
-  visibility: visible;
 }
 
 .header[data-open="true"] .surface {
@@ -140,7 +128,7 @@
 }
 
 .viewport {
-  position: absolute;
+  position: fixed;
   z-index: 1;
   inset: 48px 0 0;
   overflow: hidden;
@@ -156,6 +144,12 @@
   pointer-events: auto;
   transition-duration: 420ms, 560ms;
   transition-delay: 120ms, 80ms;
+}
+
+/* New panels enter from the same state used for their closing transition. */
+@starting-style {
+  .header[data-open="true"] .surface { clip-path: inset(0 0 100% 0); }
+  .header[data-open="true"] .viewport { opacity: 0; transform: translateY(-6px); }
 }
 
 .scrollArea {

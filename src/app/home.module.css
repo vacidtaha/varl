@@ -192,13 +192,50 @@
 }
 
 .heroMedia { width: 100%; }
+.heroViewport,
+.heroEdgeLeft,
+.heroEdgeRight { display: none; }
 
 @media (max-width: 700px) {
   .heroMedia {
-    clip-path: inset(
-      0 calc(var(--home-gutter) * (1 - var(--hero-reveal, 0))) 0
-      round calc(2px * (1 - var(--hero-reveal, 0)))
-    );
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
   }
-  .heroMedia:focus-within { clip-path: none; }
+  .heroViewport {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--home-gutter);
+    height: 100svh;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .heroEdgeLeft,
+  .heroEdgeRight {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    width: var(--home-gutter);
+    background: var(--bg);
+    pointer-events: none;
+  }
+  .heroEdgeLeft { left: 0; }
+  .heroEdgeRight { right: 0; }
+  .heroMedia:focus-within { overflow: visible; }
+  .heroMedia:focus-within .heroEdgeLeft,
+  .heroMedia:focus-within .heroEdgeRight { visibility: hidden; }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .heroMedia[data-hero-motion="smooth"] .heroEdgeLeft,
+  .heroMedia[data-hero-motion="smooth"] .heroEdgeRight { will-change: transform; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroEdgeLeft,
+  .heroEdgeRight { display: none; }
 }
