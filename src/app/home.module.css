@@ -48,6 +48,27 @@
 .readMore:hover { opacity: .75; }
 .home a:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
 
+.humanButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 11px 21px;
+  border-radius: 980px;
+  background: #0071e3;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  transition: background-color 160ms ease;
+}
+.humanButton:hover { background: #0077ed; }
+.humanButton:active { background: #006edb; }
+.home .humanButton:focus-visible { outline-color: #0071e3; }
+
+
 .discovery {
   position: relative;
   isolation: isolate;

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import HomeFilm from "./home-film";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -51,26 +50,10 @@ export default function Home() {
             regenerate damaged tissue and restore what illness or injury has
             taken away.
           </p>
-          <Link href="/work/human" className={styles.readMore}>Discover VARL Human</Link>
+          <Link href="/work/human" className={styles.humanButton}>Discover VARL Human</Link>
         </div>
       </article>
       </div>
-
-      <section className={styles.discovery} aria-labelledby="research-title">
-        <HomeFilm />
-        <div className={styles.discoveryInner}>
-          <div className={styles.discoveryCopy}>
-            <h2 id="research-title">Understand first. Then change.</h2>
-            <p>
-              A better answer starts with understanding the problem. We look at
-              how things work, what connects them and where a change could make
-              a difference. Then we test our ideas against reality. When the
-              tools we need don’t exist, we build them.
-            </p>
-            <Link href="/research" className={`${styles.readMore} ${styles.filmLink}`}>Explore our research</Link>
-          </div>
-        </div>
-      </section>
 
       <section className={styles.purpose} aria-labelledby="company-title">
         <div className={styles.portraits}>
