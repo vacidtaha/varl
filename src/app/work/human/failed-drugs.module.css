@@ -17,13 +17,27 @@
   .mobileGallery { display: block; position: relative; }
   .mobileControls { position: absolute; top: 0; right: 0; z-index: 1; display: flex; gap: 6px; }
   .mobileTrack {
-    position: relative; display: flex; gap: 24px; overflow-x: auto;
-    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
   }
-  .mobileTrack::-webkit-scrollbar { display: none; }
   .mobileTrack:focus-visible { outline: 2px solid #e90046; outline-offset: 4px; }
-  .mobileSlide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  /* Shared grid cell reserves the tallest example; only opacity changes between drugs. */
+  .mobileSlide {
+    grid-area: 1 / 1;
+    min-width: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 0s 180ms;
+  }
+  .mobileSlide[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 280ms cubic-bezier(.2, .7, .2, 1) 180ms, visibility 0s 180ms;
+  }
   .mobileName {
     display: flex; align-items: center; min-height: 64px; padding: 0 102px 20px 0;
     font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere;
@@ -42,11 +56,11 @@
   .statsStack { display: grid; min-height: 0; }
   .statsSlide { position: relative; inset: auto; grid-area: 1 / 1; min-width: 0; justify-content: flex-start; gap: 28px; }
   .statValue { min-width: 0; font-size: clamp(36px, 10vw, 44px); overflow-wrap: anywhere; }
-  .statText { font-size: 16px; line-height: 1.5; }
+  .statText { font-size: 15px; line-height: 1.5; }
   .footnote { margin-top: 24px; font-size: 12px; line-height: 1.5; }
-  .body { font-size: 16px; line-height: 1.5; }
+  .body { font-size: 15px; line-height: 1.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drumList, .drugName, .statsSlide { transition: none; }
+  .drumList, .drugName, .statsSlide, .mobileSlide, .mobileSlide[data-active="true"] { transition: none; }
 }

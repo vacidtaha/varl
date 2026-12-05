@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import {
   CaretDown,
   CaretLeft,
@@ -250,7 +250,7 @@ export default function FailedDrugs() {
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [inView, setInView] = useState(false);
-  const gallery = useRef<HTMLDivElement>(null);
+  const swipe = useRef<{ id: number; x: number; y: number; vertical: boolean } | null>(null);
   const desktop = useRef<HTMLDivElement>(null);
   const [mobileIndex, setMobileIndex] = useState(0);
   const advance = useCallback(() => setN((value) => value + 1), []);
@@ -268,42 +268,38 @@ export default function FailedDrugs() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const track = gallery.current;
-    if (!track) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (!track.clientWidth) return;
-      const cards = Array.from(track.children) as HTMLElement[];
-      const origin = cards[0]?.offsetLeft ?? 0;
-      let closest = 0;
-      cards.forEach((card, index) => {
-        if (Math.abs(card.offsetLeft - origin - track.scrollLeft) < Math.abs(cards[closest].offsetLeft - origin - track.scrollLeft)) closest = index;
-      });
-      setMobileIndex(previous => previous === closest ? previous : closest);
-    };
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const observer = new ResizeObserver(schedule);
-    observer.observe(track);
-    track.addEventListener("scroll", schedule, { passive: true });
-    update();
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      track.removeEventListener("scroll", schedule);
-    };
+  const moveMobile = useCallback((direction: number) => {
+    setMobileIndex(index => Math.max(0, Math.min(drugs.length - 1, index + direction)));
   }, []);
 
-  const moveMobile = (direction: number) => {
-    const track = gallery.current;
-    if (!track) return;
-    const cards = Array.from(track.children) as HTMLElement[];
-    const origin = cards[0]?.offsetLeft ?? 0;
-    const current = Math.round(track.scrollLeft / Math.max(1, (cards[1]?.offsetLeft ?? track.clientWidth) - origin));
-    const target = cards[Math.max(0, Math.min(drugs.length - 1, current + direction))];
-    if (!target) return;
-    track.scrollTo({ left: target.offsetLeft - origin, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  const startSwipe = (event: PointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary || event.button !== 0) {
+      swipe.current = null;
+      return;
+    }
+    swipe.current = { id: event.pointerId, x: event.clientX, y: event.clientY, vertical: false };
+  };
+  const trackSwipe = (event: PointerEvent<HTMLDivElement>) => {
+    const gesture = swipe.current;
+    if (!gesture || gesture.id !== event.pointerId || gesture.vertical) return;
+    const dx = Math.abs(event.clientX - gesture.x);
+    const dy = Math.abs(event.clientY - gesture.y);
+    // Once a vertical gesture starts, leave the whole gesture to page scrolling.
+    if (dy > 10 && dy > dx) gesture.vertical = true;
+    else if (dx > 12 && dx > dy * 1.4 && !event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+  };
+  const finishSwipe = (event: PointerEvent<HTMLDivElement>) => {
+    const gesture = swipe.current;
+    swipe.current = null;
+    if (!gesture || gesture.id !== event.pointerId || gesture.vertical) return;
+    const dx = event.clientX - gesture.x;
+    const dy = event.clientY - gesture.y;
+    // A long press/text selection is not a swipe. Each completed gesture changes one item.
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed && event.currentTarget.contains(selection.anchorNode)) return;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.4) moveMobile(dx < 0 ? 1 : -1);
   };
   const step = `${styles.control} rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]`;
   // Toplam: açıklanan tutarlar (5.8 + 4.9 + 3.5 + 1.85 + 1.7 + 1.0 + 0.49 ≈ 19.2)
@@ -491,14 +487,27 @@ export default function FailedDrugs() {
                 <CaretRight size={14} weight="bold" aria-hidden="true" />
               </button>
             </div>
-            <div ref={gallery} id="human-drug-gallery" className={styles.mobileTrack} tabIndex={0} aria-label="Swipe to explore drug development examples" onKeyDown={event => {
-              if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-                event.preventDefault();
-                moveMobile(event.key === "ArrowRight" ? 1 : -1);
-              }
-            }}>
+            <div
+              id="human-drug-gallery"
+              className={styles.mobileTrack}
+              tabIndex={0}
+              aria-label="Swipe to explore drug development examples"
+              onPointerDown={startSwipe}
+              onPointerMove={trackSwipe}
+              onPointerUp={finishSwipe}
+              onPointerCancel={() => { swipe.current = null; }}
+              onLostPointerCapture={event => {
+                if (event.target === event.currentTarget) swipe.current = null;
+              }}
+              onKeyDown={event => {
+                if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                  event.preventDefault();
+                  moveMobile(event.key === "ArrowRight" ? 1 : -1);
+                }
+              }}
+            >
               {drugs.map((drug, index) => (
-                <article key={drug.name} className={styles.mobileSlide} role="group" aria-roledescription="slide" aria-label={drug.name} aria-hidden={index !== mobileIndex}>
+                <article key={drug.name} className={styles.mobileSlide} data-active={index === mobileIndex} role="group" aria-roledescription="slide" aria-label={drug.name} aria-hidden={index !== mobileIndex} inert={index !== mobileIndex}>
                   <h3 className={styles.mobileName} data-long={drug.name.length > 14 || undefined}>{drug.name}</h3>
                   <div className={styles.mobileStats}>
                     {drug.stats.map((stat, statIndex) => {

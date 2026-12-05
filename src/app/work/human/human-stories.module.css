@@ -43,6 +43,7 @@
 .dotButton:focus-visible, .playButton:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 @media (width < 768px) {
+  .introduction { font-size: 17px; line-height: 1.4; }
   .frame { width: 100%; }
   .card,
   :global([data-theme="dark"]) .card {
@@ -63,8 +64,8 @@
     justify-content: flex-end;
   }
   .copy { width: calc(100% - 64px); margin-inline: 32px; padding: 32px 0 0; }
-  .storyText { font-size: 16px; line-height: 1.55; }
-  .lead { display: block; margin-bottom: 16px; font-size: 18px; line-height: 1.35; }
+  .storyText { font-size: 15px; line-height: 1.55; }
+  .lead { display: block; margin-bottom: 16px; font-size: 17px; line-height: 1.35; }
   .paragraph { display: block; }
   .paragraph + .paragraph { margin-top: 20px; }
   .photo {

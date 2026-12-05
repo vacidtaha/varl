@@ -80,7 +80,7 @@ export default function PatientStories() {
             See it through their eyes.
           </span>
         </h2>
-        <p className="mt-5 max-w-[760px] text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-strong max-md:text-[20px]">
+        <p className={`${styles.introduction} mt-5 max-w-[760px] text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-text-strong max-md:text-[20px]`}>
           They have people they love, plans, and hopes for tomorrow. Just like you.
         </p>
       </Reveal>
