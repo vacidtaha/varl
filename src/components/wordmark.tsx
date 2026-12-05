@@ -4,22 +4,22 @@ export function Wordmark({ className = "" }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
       data-varl-wordmark=""
-      viewBox="0 0 2288 1000"
-      width="2.288em"
+      viewBox="0 0 2316 1000"
+      width="2.316em"
       height="1em"
       fill="currentColor"
       className={className}
     >
-      {/* Switzer Medium outlines, with the original spacing and a closed-base A. */}
+      {/* Switzer Extrabold outlines, with a narrow V–A gap and a closed-base A. */}
       <g transform="translate(0 840) scale(1 -1)">
-        <path d="M134 680L16 680L279 0L409 0L671 680L560 680L367 174L347 106L327 174Z" />
+        <path d="M198 680L4 680L248 0L463 0L708 680L524 680L382 261L361 174L340 261Z" />
         <path
-          transform="translate(540 0)"
+          transform="translate(510 0)"
           fillRule="evenodd"
-          d="M16 0H671L409 680H278ZM321 506L341 572L361 506L519 91H163Z"
+          d="M4 0H708L465 680H247ZM330 419L351 498L372 419L464 148H238Z"
         />
-        <path transform="translate(1178 0)" d="M73 0L185 0L185 275L318 275C393 275 423 260 441 182L482 0L600 0L549 204C534 265 512 302 472 323C533 353 568 407 568 484C568 604 475 680 328 680L73 680ZM325 590C406 590 453 546 453 478C453 409 406 365 323 365L185 365L185 590Z" />
-        <path transform="translate(1758 0)" d="M73 0L514 0L514 91L185 91L185 680L73 680Z" />
+        <path transform="translate(1172 0)" d="M55 0L238 0L238 241L331 241C381 241 398 229 409 176L445 0L634 0L584 209C573 255 555 288 526 311C579 343 608 396 608 469C608 599 508 680 344 680L55 680ZM340 536C394 536 421 506 421 459C421 413 395 381 336 381L238 381L238 536Z" />
+        <path transform="translate(1779 0)" d="M55 0L522 0L522 148L238 148L238 680L55 680Z" />
       </g>
     </svg>
   );

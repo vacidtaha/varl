@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./home.module.css";
+import HomeHeroMedia from "./home-hero-media";
 
 export const metadata: Metadata = {
   title: "VARL",
@@ -24,16 +25,18 @@ export default function Home() {
       </section>
 
       <article className={styles.story} aria-labelledby="human-title">
-        <Link href="/work/human" className={styles.imageLink} aria-label="Explore VARL Human">
-          <Image
-            src="/photos/hero2.jpg"
-            alt="A close view of the intricate structures of biological tissue."
-            fill
-            loading="eager"
-            sizes="(max-width: 700px) calc(225vw - 90px), (max-width: 1216px) calc(100vw - 96px), 1120px"
-            className={styles.image}
-          />
-        </Link>
+        <HomeHeroMedia>
+          <Link href="/work/human" className={styles.imageLink} aria-label="Explore VARL Human">
+            <Image
+              src="/photos/hero2.jpg"
+              alt="A close view of the intricate structures of biological tissue."
+              fill
+              loading="eager"
+              sizes="(max-width: 700px) 225vw, (max-width: 1216px) calc(100vw - 96px), 1120px"
+              className={styles.image}
+            />
+          </Link>
+        </HomeHeroMedia>
         <div className={styles.caption}>
           <h2 id="human-title">
             <Link href="/work/human">Treat disease. Restore what’s lost.</Link>

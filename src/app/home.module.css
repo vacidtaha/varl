@@ -52,9 +52,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
+  min-height: 40px;
   margin-top: 18px;
-  padding: 8px 17px;
+  padding: 10px 17px;
   border-radius: 980px;
   background: #0071e3;
   color: #fff;
@@ -164,25 +164,41 @@
 }
 
 @media (max-width: 700px) {
-  .home { padding-bottom: 44px; }
-  .opening, .purpose, .discoveryInner { width: calc(100% - 40px); }
-  .statement { padding-block: 36px 28px; font-size: clamp(1.375rem, 6.15vw, 1.625rem); line-height: 1.25; letter-spacing: -.025em; }
-  .statement h1 { display: block; }
-  .statement p { display: block; margin-top: 12px; font-size: 1.125rem; font-weight: 400; line-height: 1.5; letter-spacing: -.015em; }
+  .home { --home-gutter: clamp(24px, 8.2vw, 36px); padding-bottom: 44px; }
+  .opening { width: 100%; }
+  .statement, .caption, .purpose { width: calc(100% - var(--home-gutter) * 2); margin-inline: auto; }
+  .discoveryInner { width: calc(100% - 40px); }
+  .statement { padding-block: 52px 36px; font-size: clamp(24px, 6.67vw, 28px); line-height: 1.3; letter-spacing: -.025em; }
+  .statement h1 { display: inline; font-weight: 550; }
+  .statement p { display: inline; margin: 0; font-size: inherit; font-weight: 400; line-height: inherit; letter-spacing: inherit; }
   .imageLink { aspect-ratio: 2 / 3; }
   .caption { padding-top: 20px; }
-  .caption h2 { font-size: 1.375rem; line-height: 1.3; }
-  .caption p { font-size: 1rem; line-height: 1.55; margin-top: 14px; }
+  .caption h2 { font-size: 26px; line-height: 1.3; }
+  .caption p { font-size: 18px; line-height: 1.55; margin-top: 14px; }
   .discovery { margin-top: 52px; min-height: 680px; align-items: flex-end; }
   .filmMedia { inset: 0 0 auto; height: 320px; }
   .filmMedia video { object-position: center; }
   .discovery::after { background: linear-gradient(180deg, transparent 10%, rgba(5, 5, 6, .3) 24%, #050506 44%); }
   .discoveryInner { padding-block: 210px 78px; }
   .discoveryCopy { max-width: 100%; }
-  .discovery h2, .purpose h2 { max-width: none; font-size: clamp(1.75rem, 7.7vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
-  .discoveryCopy p, .purposeCopy p { font-size: 1rem; line-height: 1.55; margin-top: 16px; }
+  .discovery h2 { max-width: none; font-size: clamp(1.75rem, 7.7vw, 2rem); line-height: 1.15; letter-spacing: -.025em; }
+  .purpose h2 { max-width: none; font-size: 32px; line-height: 1.15; letter-spacing: -.025em; }
+  .discoveryCopy p { font-size: 1rem; line-height: 1.55; margin-top: 16px; }
+  .purposeCopy p { font-size: 18px; line-height: 1.55; margin-top: 16px; }
   .filmToggle { right: 20px; bottom: 20px; }
   .purpose { grid-template-columns: 1fr; gap: 32px; padding-top: 76px; }
   .portraits { gap: 10px; }
   .portrait:nth-child(2) { transform: translateY(-20px); }
+}
+
+.heroMedia { width: 100%; }
+
+@media (max-width: 700px) {
+  .heroMedia {
+    clip-path: inset(
+      0 calc(var(--home-gutter) * (1 - var(--hero-reveal, 0))) 0
+      round calc(2px * (1 - var(--hero-reveal, 0)))
+    );
+  }
+  .heroMedia:focus-within { clip-path: none; }
 }

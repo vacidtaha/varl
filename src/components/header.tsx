@@ -344,7 +344,7 @@ export default function Header() {
                 key={m.href}
                 href={m.href}
                 onMouseEnter={() => show(m.href)}
-                className="relative text-[13px] font-normal text-text-secondary transition-colors duration-[240ms] [-webkit-text-stroke:0.1px_currentColor] [[data-tinted]_&]:text-white"
+                className="relative text-[13px] font-normal text-[#414143] dark:text-text-secondary transition-colors duration-[240ms] [-webkit-text-stroke:0.1px_currentColor] [[data-tinted]_&]:text-white"
               >
                 {m.label}
                 {/* Menüsü açıkken yanında beliren ok; yerleşimi kaydırmaz */}
@@ -370,7 +370,7 @@ export default function Header() {
               }}
               className="flex cursor-pointer items-center text-text-secondary transition-colors duration-[240ms] [[data-tinted]_&]:text-white"
             >
-              <SearchIcon size={16} strokeWidth={1.5} />
+              <SearchIcon size={16} strokeWidth={1.5} handleEnd={14.3} />
             </button>
           </nav>
         </div>

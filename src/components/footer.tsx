@@ -1,16 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import {
-  XLogo,
-  LinkedinLogo,
-  GithubLogo,
-  YoutubeLogo,
-  InstagramLogo,
-  ThreadsLogo,
-  DiscordLogo,
-  RedditLogo,
-  MediumLogo,
-} from "@phosphor-icons/react/dist/ssr";
+import { XLogo, YoutubeLogo } from "@phosphor-icons/react/dist/ssr";
 import { menu, menuItemHref } from "@/components/header-data";
 import RegionPicker from "@/components/region-picker";
 import ThemeSwitch from "@/components/theme-switch";
@@ -20,14 +10,7 @@ import { Wordmark } from "./wordmark";
 
 const socials = [
   { href: "https://x.com/varl", label: "X", Icon: XLogo },
-  { href: "https://linkedin.com/company/varl", label: "LinkedIn", Icon: LinkedinLogo },
-  { href: "https://github.com/varl", label: "GitHub", Icon: GithubLogo },
   { href: "https://youtube.com/@varl", label: "YouTube", Icon: YoutubeLogo },
-  { href: "https://instagram.com/varl", label: "Instagram", Icon: InstagramLogo },
-  { href: "https://threads.net/@varl", label: "Threads", Icon: ThreadsLogo },
-  { href: "https://discord.gg/varl", label: "Discord", Icon: DiscordLogo },
-  { href: "https://reddit.com/r/varl", label: "Reddit", Icon: RedditLogo },
-  { href: "https://medium.com/@varl", label: "Medium", Icon: MediumLogo },
 ];
 
 type Group = { title: string; base: string; items: string[] };
@@ -65,7 +48,7 @@ const links = (...groups: Group[]) =>
   );
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
-  <Link href={href} className="text-blue underline underline-offset-2">
+  <Link href={href} className={styles.noteLink}>
     {children}
   </Link>
 );
@@ -188,54 +171,60 @@ const groups: FooterGroup[] = [
   { title: "Work", links: links(main("Work")) },
   {
     title: "Research",
-    links: links(main("Research"), section("Research", "Research Resources"), section("Research", "More from Research")),
+    links: links(main("Research"), section("Research", "More from Research")),
   },
+  { title: "Research Resources", links: links(section("Research", "Research Resources")) },
+  { title: "Responsibility", links: links(responsibility) },
   {
     title: "Company",
-    links: links(main("Company"), section("Company", "More from VARL"), corporate),
+    links: links(main("Company"), section("Company", "More from VARL")),
   },
-  { title: "Responsibility", links: links(responsibility) },
+  { title: "Corporate", links: links(corporate) },
   { title: "Government", links: links(government) },
-  { title: "Terms and policies", links: legal },
 ];
 
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-[color-mix(in_srgb,var(--text)_3%,var(--surface-2))] text-[13px] [[data-theme=dark]_&]:bg-[#1d1d1f]">
-      <div className="mx-auto max-w-[1040px] px-4 md:px-8">
-        {/* Bilgi notlarının içeriği ve tema davranışı korunur. */}
-        <div className="flex flex-col gap-3 pt-8 pb-6 text-[12px] leading-relaxed text-text-tertiary md:pt-12 md:pb-8">
-          {notes.map((n, i) => (
-            <p key={i}>{n}</p>
-          ))}
-        </div>
+    <footer className={styles.footer}>
+      <div className={styles.notes}>
+        {notes.map((note, index) => <p key={index}>{note}</p>)}
       </div>
 
-      <div className={styles.navigation}>
-        <div className={styles.inner}>
-          <div className={styles.layout}>
-            <Link href="/" aria-label="VARL home" className={styles.wordmark}><Wordmark className="block" /></Link>
-            <nav aria-label="Footer" className={styles.nav}>
-              <FooterNavigation groups={groups} />
-            </nav>
+      <div className={styles.inner}>
+        <div className={styles.layout}>
+          <Link href="/" aria-label="VARL home" className={styles.wordmark}>
+            <Wordmark className="block" />
+          </Link>
+          <nav aria-label="Footer" className={styles.nav}>
+            <FooterNavigation groups={groups} />
+          </nav>
+        </div>
+
+        <div className={styles.bottom}>
+          <ul className={styles.socials} aria-label="Social media">
+            {socials.map(({ href, label, Icon }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Icon size={14} weight="regular" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.preferences}>
+            <ThemeSwitch />
           </div>
-          <div className={styles.bottom}>
-            <div className={styles.meta}>
-              <p>Copyright © {new Date().getFullYear()} VARL Inc. All rights reserved.</p>
-              <ul className={styles.socials} aria-label="Social media">
-                {socials.map(({ href, label, Icon }) => (
-                  <li key={href}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                      <Icon size={16} weight="regular" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.preferences}>
-              <RegionPicker current="United States" />
-              <ThemeSwitch />
-            </div>
+          <p className={styles.copyright}>
+            Copyright © {new Date().getFullYear()} VARL Inc. All rights reserved.
+          </p>
+          <nav aria-label="Legal" className={styles.legal}>
+            <ul>
+              {legal.map(({ href, label }) => (
+                <li key={href}><Link href={href}>{label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+          <div className={styles.region}>
+            <RegionPicker current="United States" />
           </div>
         </div>
       </div>
