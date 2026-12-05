@@ -28,6 +28,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 
 import { slug } from "@/components/header-data";
+import styles from "./research.module.css";
 
 export const metadata: Metadata = { title: "Research — VARL" };
 
@@ -433,7 +434,7 @@ function IconTile({
   return (
     <div
       aria-hidden="true"
-      className="grid h-[280px] grid-cols-5 grid-rows-3 place-items-center px-9 py-7"
+      className={`${styles.iconPanel} grid h-[280px] grid-cols-5 grid-rows-3 place-items-center px-9 py-7`}
       style={{ background: bg, color: fg }}
     >
       {icons.map((Glyph, i) => (
@@ -534,175 +535,94 @@ function NetworkTile() {
 
 export default function Research() {
   return (
-    <main className="bg-white pb-6 [[data-theme=dark]_&]:bg-transparent">
-      {/* Hero: tam genişlik, köşesiz; fotoğraf arkada (pipet ve tüpler), hafif karartma, yazı ortada */}
-      <section className="relative h-[520px] w-full overflow-hidden bg-[#1d1d1f] text-white">
-        <Image
-          src="/photos/research-2.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        {/* Üstten aşağıya doğru sönen hafif karartma: yazı üstte okunsun, fotoğraf altta açık kalsın */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-transparent"
-        />
-        <div className="absolute inset-0 flex flex-col items-center px-6 pt-14 text-center [text-shadow:0_1px_2px_rgba(0,0,0,0.25),0_4px_24px_rgba(0,0,0,0.2)]">
-          <h1 className="text-[48px] font-semibold leading-[1.05] tracking-[-0.03em]">
-            Questions worth answering.
-          </h1>
-          <p className="mt-5 max-w-[880px] text-[19px] leading-snug text-white/90">
-            We choose questions that matter and follow the evidence. When the
-            tools we need don’t exist, we work to build new ways to understand,
-            test, and explore what’s possible.
-          </p>
-        </div>
+    <main className={styles.page}>
+      <section className={styles.hero} aria-labelledby="research-title">
+        <h1 id="research-title">Questions worth answering.</h1>
+        <p>
+          We choose questions that matter and follow the evidence. When the
+          tools we need don’t exist, we work to build new ways to understand,
+          test, and explore what’s possible.
+        </p>
       </section>
 
-      {/* Ana maddeler: Apple Developer topluluk kartları düzeni — üstte görsel/simge paneli, altta başlık, açıklama, bağlantı */}
-      <section className="mx-auto max-w-[1040px] px-8 pt-24 pb-16">
-        {/* Geniş kart: fotoğraf solda, metin sağda */}
-        <Link
-          id="programs"
-          href={programs.href}
-          className="group grid scroll-mt-[80px] grid-cols-2 overflow-hidden rounded-[20px] bg-[#f5f5f7] [[data-theme=dark]_&]:bg-[#1d1d1f]"
-        >
-          <div className="relative h-[340px] bg-[#1d1d1f]">
+      <section className={styles.primary} aria-label="Our research">
+        <Link id="programs" href={programs.href} className={styles.programs}>
+          <div className={styles.programsImage}>
             <Image
               src="/photos/varl-logo.png"
               alt=""
               fill
-              sizes="520px"
+              sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1040px) 50vw, 488px"
               className="object-cover object-center"
             />
           </div>
-          <div className="flex flex-col justify-center p-9">
-            <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-text-strong">
-              {programs.title}
-            </h3>
-            <p className="mt-2 text-[15px] leading-snug text-text-secondary">
-              {programs.text}
-            </p>
-            <span className="mt-5 inline-flex items-center gap-1 text-[15px] font-medium text-blue">
+          <div className={styles.programsCopy}>
+            <h2>{programs.title}</h2>
+            <p>{programs.text}</p>
+            <span className={styles.explore}>
               Explore {programs.title}
-              <ArrowUpRight
-                size={14}
-                weight="bold"
-                className="transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.6,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
             </span>
           </div>
         </Link>
 
-        {/* Dört kart: üstte simge paneli */}
-        <div className="mt-8 grid grid-cols-2 gap-8">
+        <div className={styles.featureGrid}>
           {cards.map((c) => (
-            <Link
-              key={c.title}
-              id={c.id}
-              href={c.href}
-              className="group scroll-mt-[80px] overflow-hidden rounded-[20px] bg-[#f5f5f7] [[data-theme=dark]_&]:bg-[#1d1d1f]"
-            >
+            <Link key={c.title} id={c.id} href={c.href} className={styles.feature}>
               {c.panel}
-              {/* Metin alanı panelle aynı yükseklikte; bağlantı altta */}
-              <div className="flex h-[280px] flex-col p-8">
-                <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-text-strong">
-                  {c.title}
-                </h3>
-                <p className="mt-3 text-[15px] leading-snug text-text-secondary">
-                  {c.text}
-                </p>
-                <span className="mt-auto inline-flex items-center gap-1 text-[15px] font-medium text-blue">
+              <div className={styles.featureCopy}>
+                <h2>{c.title}</h2>
+                <p>{c.text}</p>
+                <span className={styles.explore}>
                   Explore {c.title}
-                  <ArrowUpRight
-                    size={14}
-                    weight="bold"
-                    className="transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.6,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+                  <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
                 </span>
               </div>
             </Link>
           ))}
         </div>
       </section>
-      {/* More from Research: dikey kartlar, 3 sütun */}
-      <section id="more-from-research" className="mt-8 scroll-mt-[80px] bg-[#f5f5f7] py-24 [[data-theme=dark]_&]:bg-[#161618]">
-        <div className="mx-auto max-w-[1040px] px-8">
-          <h2 className="text-[32px] md:text-[40px] font-semibold leading-none tracking-[-0.03em] text-text-strong">
-            More from Research
-          </h2>
-          {/* Esnek sarma: 3 sütun genişliğinde kartlar, eksik son sıra ortalanır */}
-          <div className="mt-10 flex flex-wrap justify-center gap-5">
+
+      <section id="more-from-research" className={styles.more} aria-labelledby="more-research-title">
+        <div className={styles.container}>
+          <h2 id="more-research-title" className={styles.sectionTitle}>More from Research</h2>
+          <div className={styles.moreGrid}>
             {moreFrom.map(({ title, art, text, links }) => {
               const id = slug(title);
               const href = `/research#${id}`;
               return (
-                <div
-                  key={title}
-                  id={id}
-                  className="flex w-full max-w-[312px] scroll-mt-[80px] flex-col overflow-hidden rounded-[20px] bg-white [[data-theme=dark]_&]:bg-[#1d1d1f]"
-                >
-                  <div className="flex h-[180px] items-center justify-center bg-[#ececee] [[data-theme=dark]_&]:bg-[#2c2c2e]">
-                    {art}
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-text-strong">
-                      {title}
-                    </h3>
-                    <p className="mt-2 mb-8 text-[15px] leading-snug text-text-secondary">
-                      {text}
-                    </p>
-                    <ul className="mt-auto flex flex-col gap-2 pt-5">
+                <article key={title} id={id} className={styles.moreCard}>
+                  <div className={styles.moreArt} aria-hidden="true">{art}</div>
+                  <div className={styles.moreCopy}>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    <ul>
                       {links.map(({ label, icon: LinkGlyph }) => (
                         <li key={label}>
-                          <Link
-                            href={href}
-                            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-blue hover:underline"
-                          >
-                            <LinkGlyph
-                              size={16}
-                              weight="regular"
-                              aria-hidden="true"
-                            />
+                          <Link href={href}>
+                            <LinkGlyph size={17} weight="regular" aria-hidden="true" />
                             {label}
                           </Link>
                         </li>
                       ))}
                     </ul>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Research Resources: küçük kutular, 4 sütun */}
-      <section id="resources" className="mx-auto max-w-[1040px] scroll-mt-[80px] px-8 pt-16 pb-6">
-        <h2 className="text-[40px] font-semibold leading-none tracking-[-0.03em] text-text-strong">
-          Research Resources
-        </h2>
-        <div className="mt-10 grid grid-cols-4 gap-5">
+      <section id="resources" className={styles.resources} aria-labelledby="research-resources-title">
+        <h2 id="research-resources-title" className={styles.sectionTitle}>Research Resources</h2>
+        <div className={styles.resourceGrid}>
           {resources.map(({ id, title, art }) => (
-            <Link
-              key={title}
-              id={id}
-              href={`/research#${id}`}
-              className="group flex scroll-mt-[80px] flex-col items-center"
-            >
-              <div className="flex h-[200px] w-full items-center justify-center rounded-[20px] bg-[#f5f5f7] [[data-theme=dark]_&]:bg-[#1d1d1f]">
-                {art}
-              </div>
-              <span className="mt-4 inline-flex items-center gap-1 text-[15px] font-medium text-blue">
+            <Link key={title} id={id} href={`/research#${id}`} className={styles.resource}>
+              <div className={styles.resourceArt} aria-hidden="true">{art}</div>
+              <span>
                 {title}
-                <ArrowUpRight
-                  size={14}
-                  weight="bold"
-                  className="transition-transform duration-200 ease-[cubic-bezier(0.4,0,0.6,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
+                <ArrowUpRight size={15} weight="regular" aria-hidden="true" />
               </span>
             </Link>
           ))}
