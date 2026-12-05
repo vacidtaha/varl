@@ -19,7 +19,7 @@ export const menu: MenuEntry[] = [
   {
     href: "/work",
     label: "Work",
-    items: ["Human", "Energy", "Water", "Food", "Earth", "Space"],
+    items: ["Human", "AI", "Energy", "Water", "Food", "Earth", "Space"],
     perItem: {
       Human: [
         "Cancer",
@@ -30,6 +30,7 @@ export const menu: MenuEntry[] = [
         "Organ & Tissue Restoration",
         "Rare & Complex Disease",
       ],
+      AI: ["AI for Everyone", "Models", "Developer Tools"],
       Energy: [
         "Energy Generation",
         "Energy Storage",
@@ -126,6 +127,7 @@ const researchAnchors: Record<string, string> = {
 
 export function menuItemHref(base: string, label: string): string {
   const item = slug(label);
+  if (base === "/work/ai") return `${base}#${item}`;
   const anchor = base === "/research" ? researchAnchors[item] : undefined;
   return anchor ? "/research#" + anchor : base + "/" + item;
 }
@@ -154,7 +156,7 @@ function buildIndex(): SearchEntry[] {
     for (const item of m.items) {
       add({ label: item, href: menuItemHref(m.href, item), path: [m.label] });
       for (const sub of m.perItem?.[item] ?? []) {
-        add({ label: sub, href: `${m.href}/${slug(item)}/${slug(sub)}`, path: [m.label, item] });
+        add({ label: sub, href: menuItemHref(`${m.href}/${slug(item)}`, sub), path: [m.label, item] });
       }
     }
     for (const s of m.sections ?? []) {

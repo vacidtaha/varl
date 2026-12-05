@@ -250,7 +250,7 @@ export default function MobileHeader() {
                             {m.perItem[it].map((sub) => (
                               <li key={sub}>
                                 <Link
-                                  href={`${m.href}/${slug(it)}/${slug(sub)}`}
+                                  href={menuItemHref(`${m.href}/${slug(it)}`, sub)}
                                   onClick={close}
                                   className="block py-[8px] text-[17px] font-medium text-text"
                                 >

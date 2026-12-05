@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   BatteryChargingVertical,
   Carrot,
+  Cpu,
   GlobeHemisphereWest,
   Heart,
   PintGlass,
@@ -21,6 +22,7 @@ const work = menu.find((m) => m.href === "/work")!;
 // Bant ışık renkleri: Human pembesiyle (#ff0a54) aynı doygunluk/parlaklık ailesinde, her alanın kendi tonu
 const accents: Record<string, string> = {
   Human: "#ff0a54",
+  AI: "#3478f6",
   Energy: "#22d35a",
   Water: "#0a9bff",
   Food: "#ffb00a",
@@ -34,6 +36,11 @@ const copy: Record<string, { text: string; side: "left" | "right" }> = {
     side: "left",
     text:
       "Your body is uniquely yours. The way we understand it should be, too. We look at human biology as a whole, from genes and cells to organs and the signals that change over time, to understand what makes you who you are. Our goal isn’t only to see what’s happening today, but to better understand the problems that still have no answers, make them solvable, and push the boundaries of what may be possible for the human body.",
+  },
+  AI: {
+    side: "right",
+    text:
+      "Intelligence can open new possibilities for everyone. We’re developing AI that people can use to learn, create, work, and solve problems. Alongside the models behind our research, we’re building models and tools for everyday life, and a foundation for others to build on.",
   },
   Energy: {
     side: "right",
@@ -65,6 +72,7 @@ const copy: Record<string, { text: string; side: "left" | "right" }> = {
 // Alan simgeleri (SF Symbols fill mantığı): üst bantta kendi renginde küçük, bantlarda büyük ve zeminden koyu
 const icons: Record<string, Icon> = {
   Human: Heart,
+  AI: Cpu,
   Energy: BatteryChargingVertical,
   Water: PintGlass,
   Food: Carrot,
@@ -81,14 +89,14 @@ export default function Work() {
     // Açık modda sayfa zemini en açık renk (beyaz); bantlar gri. Koyu modda site zemini
     <main className="bg-white pb-6 [[data-theme=dark]_&]:bg-transparent">
       {/* Header altı bant: header'ın 3 katı (126px); Work alt başlıkları ortada yan yana, simge üstte, ad altta */}
-      <nav aria-label="Work areas" className="flex h-[126px] items-center justify-center gap-16 bg-[#f7f7f9] [[data-theme=dark]_&]:bg-[#1d1d1f]">
+      <nav aria-label="Work areas" className="flex h-[126px] items-center gap-8 overflow-x-auto px-6 md:justify-center md:gap-10 lg:gap-16 bg-[#f7f7f9] [[data-theme=dark]_&]:bg-[#1d1d1f]">
         {work.items.map((item) => {
           const Glyph = icons[item];
           return (
             <Link
               key={item}
               href={`/work/${slug(item)}`}
-              className="group flex flex-col items-center gap-2.5 text-[13px] font-medium tracking-[-0.01em] text-text-secondary transition-colors duration-200 hover:text-text-strong"
+              className="group flex shrink-0 flex-col items-center gap-2.5 text-[13px] font-medium tracking-[-0.01em] text-text-secondary transition-colors duration-200 hover:text-text-strong"
             >
               <Glyph weight="fill" size={44} aria-hidden="true" className={tilt[item]} style={{ color: accents[item] }} />
               {item}
