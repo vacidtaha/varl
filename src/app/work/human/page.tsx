@@ -10,6 +10,7 @@ import OurSolution from "./our-solution";
 import FailedDrugs from "./failed-drugs";
 import FocusAreas from "./focus-areas";
 import Reveal from "@/components/reveal";
+import styles from "./human.module.css";
 
 export const metadata: Metadata = { title: "Human — VARL" };
 
@@ -19,11 +20,11 @@ const BEAT_DELAYS = [0, 800, 3000, 3800]; // çift içi 0,8 sn, çiftler arası 
 
 export default function Human() {
   return (
-    <main className="bg-white pb-6 [[data-theme=dark]_&]:bg-black">
+    <main className={`${styles.page} bg-white pb-6 [[data-theme=dark]_&]:bg-black`}>
       {/* Hero: header'ın (48px) altına uzanır — header bu sayfada "hero" temasında (header-data.ts), en üstte şeffaf */}
       <section className="-mt-[48px]">
         <div
-          className="relative h-[108svh] w-full overflow-hidden rounded-b-[40px]"
+          className={`${styles.hero} relative h-[108svh] w-full overflow-hidden rounded-b-[40px]`}
           // Zemin: #ff0a54; yukarı doğru çok hafif açılır
           style={{
             background:
@@ -33,7 +34,7 @@ export default function Human() {
           {/* Arkada, ortada: dolu kalp atış gibi açılıp silinir (tık–tık, bekle) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 flex items-center justify-center text-white"
+            className={`${styles.heartWaves} pointer-events-none absolute inset-0 flex items-center justify-center text-white`}
           >
             {BEAT_DELAYS.map((delay) => (
               <Heart
@@ -54,7 +55,7 @@ export default function Human() {
           </div>
 
           {/* Üstte: logo + Human, altında slogan — ekranda sabit, hero'nun yarısına kadar solar */}
-          <HeroTitle top="clamp(140px, 26vh, 236px)">
+          <HeroTitle top="clamp(140px, 26vh, 236px)" className={styles.heroTitle}>
             <div className="px-5 text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.15),0_4px_24px_rgba(0,0,0,0.12)]">
               {/* Başlığın üstünde beyaz dolu kalp */}
               <Heart
@@ -63,18 +64,18 @@ export default function Human() {
                 aria-hidden="true"
                 className="mx-auto mb-6 max-md:mb-4 max-md:h-16 max-md:w-16"
               />
-              <div className="flex items-baseline justify-center gap-6 text-[88px] leading-none font-semibold max-md:gap-3 max-md:text-[44px]">
+              <h1 className={`${styles.heroName} flex items-baseline justify-center gap-6 text-[88px] leading-none font-semibold max-md:gap-3 max-md:text-[44px]`}>
                 <span className="tracking-[-0.06em]">VARL</span>
                 <span className="tracking-[-0.03em]">Human</span>
-              </div>
-              <p className="mt-4 text-[44px] font-[450] leading-tight tracking-[-0.02em] text-white/95 max-md:text-[24px]">
+              </h1>
+              <p className={`${styles.heroTagline} mt-4 text-[44px] font-[450] leading-tight tracking-[-0.02em] text-white/95 max-md:text-[24px]`}>
                 Welcome to medicine that knows you.
               </p>
             </div>
           </HeroTitle>
 
           {/* Altta: başlık + açıklama, ortada; kaydırırken hafif yukarı çıkar */}
-          <HeroCopy className="absolute inset-x-0 bottom-40 mx-auto max-w-[780px] text-center text-white max-md:bottom-16 max-md:px-6 [text-shadow:0_1px_2px_rgba(0,0,0,0.12)]">
+          <HeroCopy className={`${styles.heroCopy} absolute inset-x-0 bottom-40 mx-auto max-w-[780px] text-center text-white max-md:bottom-16 max-md:px-6 [text-shadow:0_1px_2px_rgba(0,0,0,0.12)]`}>
             <h2 className="text-[40px] font-semibold leading-tight tracking-[-0.02em] max-md:text-[30px]">
               Treat the person.
               <br />
@@ -99,7 +100,7 @@ export default function Human() {
           fosforlu kalem gibi kırmızı yuvarlak zeminle vurgulu, ikinci satır düz. Üstte küçük başlık. Zemin siyah */}
       <section
         aria-labelledby="why-heading"
-        className="bg-white pt-36 pb-20 text-center text-text-strong max-md:px-5 max-md:pt-24 max-md:pb-14 [[data-theme=dark]_&]:bg-black"
+        className={`${styles.why} bg-white pt-36 pb-20 text-center text-text-strong max-md:px-5 max-md:pt-24 max-md:pb-14 [[data-theme=dark]_&]:bg-black`}
       >
         <Reveal threshold={0.5}>
           <p className="text-[21px] font-semibold tracking-[-0.01em] max-md:text-[17px]">
@@ -142,7 +143,7 @@ export default function Human() {
       {/* Odak alanlarımız: başlık + kısa açıklama; maddeler (onkoloji, beyin hasarı…) sonra gelecek */}
       <section
         aria-labelledby="focus-heading"
-        className="bg-white pt-8 pb-14 text-text-strong max-md:pb-10 [[data-theme=dark]_&]:bg-black"
+        className={`${styles.focusIntro} bg-white pt-8 pb-14 text-text-strong max-md:pb-10 [[data-theme=dark]_&]:bg-black`}
       >
         <div className="mx-auto w-[min(976px,100vw-2*var(--edge))] text-center">
           <Reveal threshold={0.4}>

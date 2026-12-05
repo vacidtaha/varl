@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   CaretDown,
   CaretUp,
@@ -11,12 +11,11 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import Reveal from "@/components/reveal";
+import { useHumanCarouselMotion } from "./use-human-carousel-motion";
+import styles from "./failed-drugs.module.css";
 
-const EASE = "cubic-bezier(0.4, 0, 0.6, 1)";
-const ROW = 76; // çark satır yüksekliği (px)
 const VISIBLE = 5; // ortadaki + üstte/altta ikişer
 const STEP_MS = 3200;
-const MOVE_MS = 700;
 
 type Stat = { icon: Icon; value: string; text: string };
 type Drug = { name: string; stats: Stat[] };
@@ -246,30 +245,16 @@ const drugs: Drug[] = [
 export default function FailedDrugs() {
   const [n, setN] = useState(0); // sınırsız sayaç; ilaç = n mod uzunluk
   const i = ((n % drugs.length) + drugs.length) % drugs.length;
-  const [paused, setPaused] = useState(false);
-  const timer = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (paused) return;
-    const start = () => {
-      stop();
-      timer.current = window.setInterval(() => setN((v) => v + 1), STEP_MS);
-    };
-    const stop = () => {
-      if (timer.current) window.clearInterval(timer.current);
-      timer.current = null;
-    };
-    const vis = () => (document.hidden ? stop() : start());
-    start();
-    document.addEventListener("visibilitychange", vis);
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", vis);
-    };
-  }, [paused, n]);
-
-  const step =
-    "flex h-9 w-9 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]";
+  const [playing, setPlaying] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const advance = useCallback(() => setN((value) => value + 1), []);
+  const motionAllowed = useHumanCarouselMotion(playing && !hovered, STEP_MS, advance);
+  const autoplayActive = motionAllowed && playing && !hovered;
+  const choose = (direction: number) => {
+    setPlaying(false);
+    setN((value) => value + direction);
+  };
+  const step = `${styles.control} rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]`;
   // Toplam: açıklanan tutarlar (5.8 + 4.9 + 3.5 + 1.85 + 1.7 + 1.0 + 0.49 ≈ 19.2)
   const half = Math.floor(VISIBLE / 2);
 
@@ -299,7 +284,7 @@ export default function FailedDrugs() {
           </h2>
         </Reveal>
         <Reveal threshold={0.3} delay={80}>
-          <p className="mt-10 max-w-[860px] text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary max-md:mt-7 max-md:text-[17px]">
+          <p className={`${styles.body} mt-10 max-w-[860px] text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary max-md:mt-7`}>
             A share of the billions spent on drug development goes to candidates
             that never become an approved treatment. Years of research can stop
             when the expected benefit doesn’t appear, or when serious safety
@@ -310,46 +295,51 @@ export default function FailedDrugs() {
 
         {/* 2 · Toplam + çark */}
         <Reveal threshold={0.2} className="mt-24 max-md:mt-14">
-          <p className="text-[15px] font-medium tracking-[-0.01em] text-text-tertiary">
+          <p className={`${styles.eyebrow} text-[15px] font-medium tracking-[-0.01em] text-text-tertiary`}>
             Spent on the programs below, with disclosed figures alone
           </p>
-          <p className="mt-2 text-[96px] font-semibold leading-none tracking-[-0.05em] max-md:text-[56px]">
+          <p className={`${styles.total} mt-2 text-[96px] font-semibold leading-none tracking-[-0.05em]`}>
             $19B+
           </p>
-          <p className="mt-3 text-[17px] text-text-secondary max-md:text-[15px]">
-            Not one of them became a treatment.
+          <p className={`${styles.totalCaption} mt-3 text-[17px] text-text-secondary`}>
+            Years of research. Outcomes that fell short.
           </p>
         </Reveal>
 
         <Reveal threshold={0.2} className="mt-14 max-md:mt-10">
           <div
             className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16 max-md:grid-cols-1 max-md:gap-8"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Drug development examples"
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocusCapture={() => setPlaying(false)}
           >
             {/* Çark: solda yukarı/aşağı okları (Principles panelindeki gibi), yanında adlar sayfa zemininde döner */}
-            <div className="flex items-center gap-6">
-              <div className="flex flex-col gap-2">
+            <div className={`${styles.drum} flex min-w-0 items-center gap-6`}>
+              <div className="flex shrink-0 flex-col gap-2">
                 <button
                   type="button"
-                  aria-label="Previous"
-                  onClick={() => setN((v) => v - 1)}
+                  aria-label="Previous drug"
+                  aria-controls="human-drug-stats"
+                  onClick={() => choose(-1)}
                   className={step}
                 >
                   <CaretUp size={13} weight="bold" />
                 </button>
                 <button
                   type="button"
-                  aria-label="Next"
-                  onClick={() => setN((v) => v + 1)}
+                  aria-label="Next drug"
+                  aria-controls="human-drug-stats"
+                  onClick={() => choose(1)}
                   className={step}
                 >
                   <CaretDown size={13} weight="bold" />
                 </button>
               </div>
               <div
-                className="relative min-w-0 flex-1 overflow-hidden"
-                style={{ height: ROW * VISIBLE }}
+                className={`${styles.drumWindow} relative min-w-0 flex-1 overflow-hidden`}
                 aria-hidden="true"
               >
                 {/* Üst ve alt kenar: zeminden şeffafa, tambur derinliği */}
@@ -358,12 +348,8 @@ export default function FailedDrugs() {
                 {/* Sonsuz tambur: sayaç sınırsız (n), görünen 7 öğe n−3…n+3; her öğe kendi satırında mutlak konumda,
                   liste bütün olarak kayar. Uçtaki öğeler zaten görünmez olduğundan giriş/çıkış fark edilmez */}
                 <ul
-                  className="relative"
-                  style={{
-                    height: ROW * VISIBLE,
-                    transform: `translateY(${(half - n) * ROW}px)`,
-                    transition: `transform ${MOVE_MS}ms ${EASE}`,
-                  }}
+                  className={`${styles.drumList} relative`}
+                  style={{ transform: `translateY(calc(${half - n} * var(--drug-row)))` }}
                 >
                   {Array.from({ length: 7 }, (_, j) => n - 3 + j).map((k) => {
                     const x =
@@ -381,23 +367,19 @@ export default function FailedDrugs() {
                     return (
                       <li
                         key={k}
-                        className="absolute inset-x-0 flex items-center"
-                        style={{ top: k * ROW, height: ROW }}
+                        className={`${styles.drumRow} absolute inset-x-0 flex items-center`}
+                        style={{ top: `calc(${k} * var(--drug-row))` }}
                       >
-                        <button
-                          type="button"
-                          tabIndex={-1}
-                          onClick={() => setN(k)}
-                          className="text-left text-[40px] font-semibold leading-none tracking-[-0.03em] max-md:text-[28px]"
+                        <span
+                          className={`${styles.drugName} text-left text-[40px] font-semibold leading-none tracking-[-0.03em]`}
                           style={{
                             opacity: o,
                             transform: `scale(${dist === 0 ? 1 : 0.92})`,
                             transformOrigin: "left center",
-                            transition: `opacity ${MOVE_MS}ms ${EASE}, transform ${MOVE_MS}ms ${EASE}`,
                           }}
                         >
                           {x.name}
-                        </button>
+                        </span>
                       </li>
                     );
                   })}
@@ -407,20 +389,22 @@ export default function FailedDrugs() {
 
             {/* Maddeler (Apple Environment): her istatistik ayrı — solda çizgi simge, yanında dev rakam, altında gri açıklama */}
             <div
-              className="relative min-h-[480px] max-md:min-h-[420px]"
-              aria-live="polite"
+              id="human-drug-stats"
+              className={styles.statsStack}
+              aria-live={autoplayActive ? "off" : "polite"}
             >
               {drugs.map((x, k) => (
                 <div
                   key={x.name}
-                  className="absolute inset-0 flex flex-col justify-center gap-10 max-md:gap-8"
+                  className={styles.statsSlide}
+                  data-active={k === i}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-labelledby={`human-drug-${k}`}
                   aria-hidden={k !== i}
-                  style={{
-                    opacity: k === i ? 1 : 0,
-                    visibility: k === i ? "visible" : "hidden",
-                    transition: `opacity ${MOVE_MS * 0.6}ms ${EASE} ${k === i ? MOVE_MS * 0.3 : 0}ms, visibility 0s linear ${k === i ? 0 : MOVE_MS}ms`,
-                  }}
+                  inert={k !== i}
                 >
+                  <h3 id={`human-drug-${k}`} className="sr-only">{x.name}, {k + 1} of {drugs.length}</h3>
                   {x.stats.map((st, j) => {
                     const Glyph = st.icon;
                     return (
@@ -432,11 +416,11 @@ export default function FailedDrugs() {
                             aria-hidden="true"
                             className="shrink-0 text-[#ff0a54] max-md:h-11 max-md:w-11"
                           />
-                          <p className="text-[64px] font-semibold leading-none tracking-[-0.05em] tabular-nums max-md:text-[44px]">
+                          <p className={`${styles.statValue} text-[64px] font-semibold leading-none tracking-[-0.05em] tabular-nums`}>
                             {st.value}
                           </p>
                         </div>
-                        <p className="mt-3 max-w-[400px] text-[17px] leading-[1.35] tracking-[-0.01em] text-text-secondary max-md:text-[15px]">
+                        <p className={`${styles.statText} mt-3 max-w-[400px] text-[17px] leading-[1.35] tracking-[-0.01em] text-text-secondary`}>
                           {st.text}
                         </p>
                       </div>
@@ -446,7 +430,7 @@ export default function FailedDrugs() {
               ))}
             </div>
           </div>
-          <p className="mt-4 text-[13px] leading-snug text-text-tertiary">
+          <p className={`${styles.footnote} mt-4 text-[13px] leading-snug text-text-tertiary`}>
             Figures are acquisition prices or impairment charges disclosed by
             the companies. Development costs are typically not disclosed; where
             none is public, none is shown.
@@ -461,7 +445,7 @@ export default function FailedDrugs() {
         </Reveal>
         <div className="mt-8 flex max-w-[860px] flex-col gap-7 max-md:mt-6 max-md:gap-6">
           <Reveal threshold={0.3} delay={60}>
-            <p className="text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary max-md:text-[17px]">
+            <p className={`${styles.body} text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary`}>
               A drug changing the molecule it targets doesn’t mean it will stop
               the disease. A promising result in the lab may not find the same
               response in the human body. There’s a big difference between
@@ -469,7 +453,7 @@ export default function FailedDrugs() {
             </p>
           </Reveal>
           <Reveal threshold={0.3} delay={120}>
-            <p className="text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary max-md:text-[17px]">
+            <p className={`${styles.body} text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary`}>
               Because the body doesn’t work as a set of independent parts.
               Interactions between cells and organs can change the outcome of an
               intervention. While the expected effect appears in one place, harm
@@ -488,7 +472,7 @@ export default function FailedDrugs() {
         </Reveal>
         <div className="mt-8 flex max-w-[860px] flex-col gap-7 max-md:mt-6 max-md:gap-6">
           <Reveal threshold={0.3} delay={60}>
-            <p className="text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary max-md:text-[17px]">
+            <p className={`${styles.body} text-[21px] leading-[1.45] tracking-[-0.01em] text-text-secondary`}>
               That’s what we’re changing. With biological twins, we explore a
               treatment idea while it’s still being developed, across more
               connections, possible benefits, and risks. We direct time and

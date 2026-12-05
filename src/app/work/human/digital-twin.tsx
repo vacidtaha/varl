@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useRef, useSyncExternalStore } from "react";
+import MobileDigitalTwin from "./mobile-digital-twin";
 import ScrollVideo, {
   clamp01,
   ease,
@@ -218,7 +219,7 @@ const CLOSING_W = 640;
  * açıklama sistemiyle; simülasyon notu, kalp notu, figür etiketleri ve kapanış metni burada, her karede doğrudan
  * DOM'a yazılarak sürülür.
  */
-export default function DigitalTwin() {
+function DesktopDigitalTwin() {
   const simPath = useRef<SVGPathElement>(null);
   const simBox = useRef<HTMLDivElement>(null);
   const simNo = useRef<HTMLParagraphElement>(null);
@@ -602,4 +603,30 @@ export default function DigitalTwin() {
       }
     />
   );
+}
+
+
+const MOBILE_TWIN_QUERY = "(max-width: 767px)";
+const MOBILE_NOTES = NOTES.flatMap((note) => note.body ? [{ label: note.label, body: note.body }] : []);
+
+function subscribeToViewport(onChange: () => void) {
+  const query = window.matchMedia(MOBILE_TWIN_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getViewportSnapshot() {
+  return window.matchMedia(MOBILE_TWIN_QUERY).matches;
+}
+
+function getServerViewportSnapshot() {
+  return null;
+}
+
+export default function DigitalTwin() {
+  const mobile = useSyncExternalStore<boolean | null>(subscribeToViewport, getViewportSnapshot, getServerViewportSnapshot);
+
+  // The reading version is the server fallback. Never mount the desktop video's
+  // fetch/scrub effects before the actual viewport is known.
+  return mobile === false ? <DesktopDigitalTwin /> : <MobileDigitalTwin notes={MOBILE_NOTES} />;
 }

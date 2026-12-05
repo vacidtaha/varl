@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./human.module.css";
+import { useCardCarousel } from "./use-card-carousel";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import Image from "next/image";
 
@@ -61,10 +63,8 @@ const cards: Card[] = [
  * dikey, yatay, dikey); her kartın altında kalın giriş + paragraf. Yatay kayar, altta sağda oklar.
  */
 export default function KnowingRow() {
-  const ref = useRef<HTMLDivElement>(null);
+  const { ref, id, atStart, atEnd, page } = useCardCarousel();
   const root = useRef<HTMLElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
   const [shown, setShown] = useState(false);
 
   // Apple tarzı belirme: bölümün %20'si görünür olunca başlık, ardından kartlar soldan sağa sırayla belirir;
@@ -93,46 +93,11 @@ export default function KnowingRow() {
     transition: `opacity 1000ms ${EASE} ${i * 120}ms`,
   });
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      setAtStart(el.scrollLeft <= 1);
-      setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  // Purpose ile aynı kaydırma: sağ ok sona, sol ok başa; ease-in-out, ~1 sn
-  const page = (dir: 1 | -1) => {
-    const el = ref.current;
-    if (!el) return;
-    const from = el.scrollLeft;
-    const to = dir === 1 ? el.scrollWidth - el.clientWidth : 0;
-    const dist = to - from;
-    if (Math.abs(dist) < 1) return;
-    const dur = Math.min(1100, 600 + Math.abs(dist) * 0.35);
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / dur);
-      el.scrollLeft = from + dist * ease(t);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
   const arrow =
     "flex h-10 w-10 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-opacity duration-200 disabled:cursor-default disabled:opacity-35 enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]";
 
   return (
-    <section ref={root} aria-labelledby="knowing-heading" className="mt-28 bg-white py-20 text-text-strong [[data-theme=dark]_&]:bg-black">
+    <section ref={root} aria-labelledby="knowing-heading" className={`${styles.knowing} mt-28 bg-white py-20 text-text-strong [[data-theme=dark]_&]:bg-black`}>
       <h2
         id="knowing-heading"
         className="mb-12 text-[40px] font-semibold leading-[1.1] tracking-[-0.03em] max-md:text-[32px]"
@@ -145,32 +110,35 @@ export default function KnowingRow() {
 
       <div
         ref={ref}
-        className="flex items-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        id={id}
+        tabIndex={0}
+        aria-label="Personal biological models"
+        className={`${styles.cardTrack} flex items-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
         style={{ gap: GAP, paddingLeft: SIDE, paddingRight: 24 }}
       >
         {cards.map((c, i) => (
-          <article key={c.key} className="shrink-0" style={{ width: c.wide ? "min(720px, 84vw)" : "min(420px, 84vw)", ...reveal(i + 1) }}>
+          <article key={c.key} className={`${styles.knowingCard} shrink-0`} style={{ width: c.wide ? "min(720px, 84vw)" : "min(420px, 84vw)", ...reveal(i + 1) }}>
             <div
-              className="relative flex flex-col items-center justify-end overflow-hidden rounded-[28px] bg-[#1d1d1f] text-center text-white"
+              className={`${styles.knowingImage} relative flex flex-col items-center justify-end overflow-hidden rounded-[28px] bg-[#1d1d1f] text-center text-white`}
               style={{ height: `min(${H}px, 112vw)` }}
             >
-              <Image src={c.image} alt="" fill sizes={c.wide ? "720px" : "420px"} className="object-cover" />
+              <Image src={c.image} alt="" fill sizes={c.wide ? "(max-width: 767px) 86vw, 720px" : "(max-width: 767px) 86vw, 420px"} className="object-cover" />
               {/* Yazı okunurluğu için alttan hafif karartma */}
               <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/45 to-transparent" />
               <h3 className="relative px-8 pb-10 text-[28px] font-semibold leading-tight tracking-[-0.02em]">{c.headline}</h3>
             </div>
-            <p className="mt-6 text-[15px] leading-snug text-text-secondary">
+            <p className={`${styles.cardCopy} mt-6 text-[15px] leading-snug text-text-secondary`}>
               <strong className="font-semibold text-text-strong">{c.lead}</strong> {c.text}
             </p>
           </article>
         ))}
       </div>
 
-      <div className="mt-10 flex justify-end gap-3" style={{ paddingInline: SIDE, ...reveal(3) }}>
-        <button type="button" onClick={() => page(-1)} disabled={atStart} aria-label="Previous" className={arrow}>
+      <div className={`${styles.carouselControls} mt-10 flex justify-end gap-3`} style={{ paddingInline: SIDE, ...reveal(3) }}>
+        <button type="button" aria-controls={id} onClick={() => page(-1)} disabled={atStart} aria-label="Previous" className={arrow}>
           <CaretLeft size={16} weight="bold" />
         </button>
-        <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={arrow}>
+        <button type="button" aria-controls={id} onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={arrow}>
           <CaretRight size={16} weight="bold" />
         </button>
       </div>

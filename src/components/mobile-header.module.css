@@ -12,6 +12,7 @@
   overflow: visible;
   color: var(--text-strong);
   background-color: var(--surface-2);
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 .header[data-tinted="true"] {
@@ -39,11 +40,22 @@
   height: 48px;
   padding-inline: 8px;
   background-color: var(--surface-2);
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 .header[data-tinted="true"] .bar {
   color: white;
   background-color: #ff2f6a;
+}
+
+.header[data-section-dark="true"],
+.header[data-section-dark="true"] .bar {
+  color: #fff;
+  background-color: #000;
+}
+
+.header[data-section-dark="true"] .logo > * {
+  color: #fff;
 }
 
 .brandSlot {

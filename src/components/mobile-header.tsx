@@ -9,6 +9,7 @@ import SearchIcon from "@/components/icons/search";
 import { Logo } from "@/components/logo";
 import { headerThemeFor, menu, menuItemHref, quickLinks, search, slug } from "@/components/header-data";
 import styles from "./mobile-header.module.css";
+import { useHeaderSectionTheme } from "./use-header-section-theme";
 
 type View =
   | { kind: "root" }
@@ -55,6 +56,8 @@ function MobileNavigation({ pathname }: { pathname: string }) {
   const key = viewId(view);
   const atTop = useSyncExternalStore(subscribeScroll, readAtTop, serverAtTop);
   const tinted = headerThemeFor(pathname) === "hero" && atTop && !surface;
+  const overDarkSection = useHeaderSectionTheme(pathname);
+  const sectionDark = overDarkSection && !surface;
   const entry = "href" in view ? menu.find((item) => item.href === view.href) : undefined;
   const previous = stack[stack.length - 2];
   const backLabel = previous?.kind === "topic" ? previous.label : previous?.kind === "section" ? menu.find((item) => item.href === previous.href)?.label ?? "Menu" : "Menu";
@@ -254,6 +257,7 @@ function MobileNavigation({ pathname }: { pathname: string }) {
         data-surface={surface}
         data-search={view.kind === "search"}
         data-tinted={tinted || undefined}
+        data-section-dark={sectionDark || undefined}
         role={surface ? "dialog" : undefined}
         aria-modal={surface || undefined}
         aria-label={surface ? title : undefined}

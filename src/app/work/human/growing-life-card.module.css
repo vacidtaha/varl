@@ -1,0 +1,20 @@
+.viewport { display: none; }
+
+@media (max-width: 767px) {
+  .frame {
+    position: relative;
+    width: calc(100% + 2 * var(--edge));
+    margin-inline: calc(-1 * var(--edge));
+    overflow: clip;
+  }
+  .viewport {
+    display: block;
+    position: absolute;
+    width: var(--edge);
+    height: 100svh;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .surface { transform-origin: center; }
+  .frame[data-growing="true"] .surface { will-change: transform; }
+}

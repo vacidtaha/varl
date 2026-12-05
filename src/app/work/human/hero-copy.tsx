@@ -17,7 +17,13 @@ export default function HeroCopy({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    const mobile = window.matchMedia("(max-width: 767px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
+      if (mobile.matches || reduced.matches) {
+        el.style.transform = "";
+        return;
+      }
       const hero = window.innerHeight * 1.08; // 108svh
       const y = Math.min(window.scrollY, hero);
       el.style.transform = `translateY(${-y * 0.1}px)`;
@@ -25,9 +31,11 @@ export default function HeroCopy({
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    reduced.addEventListener("change", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      reduced.removeEventListener("change", update);
     };
   }, []);
   return (

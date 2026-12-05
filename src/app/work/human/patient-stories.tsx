@@ -1,13 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useState } from "react";
 import { Pause, Play } from "@phosphor-icons/react";
 import Image from "next/image";
 import Reveal from "@/components/reveal";
+import { useHumanCarouselMotion } from "./use-human-carousel-motion";
+import styles from "./human-stories.module.css";
 
-const EASE = "cubic-bezier(0.4, 0, 0.6, 1)";
 const AUTO_MS = 27000; // her hikâye ekranda kalma süresi
-const SLIDE_MS = 800;
 
 type Story = { key: string; name: string; lead: string; text: string; image: string };
 
@@ -44,41 +44,33 @@ const stories: Story[] = [
   },
 ];
 
-/**
- * Onların gözünden: Apple Environment "kapsamlı yaklaşım" kaydırıcısı düzeni. Kırmızı şeritli başlık; altında tek
- * büyük yuvarlatılmış kart — solda kalın girişli hikâye, sağda kişinin fotoğrafı. Altta hap biçimli nokta göstergesi
- * (aktif nokta uzar) ve oynat/durdur düğmesi. Kendiliğinden ilerler; noktaya basınca o hikâyeye gider.
- */
+function storyParagraphs(story: Story) {
+  const question = story.text.indexOf("What if ");
+  const conclusion = story.text.indexOf(
+    story.key === "sara" ? "Fewer rounds." : story.key === "yusuf" ? "Fewer guesses." : "That is ",
+  );
+  return [
+    story.text.slice(0, question).trimEnd(),
+    story.text.slice(question, conclusion).trimEnd(),
+    story.text.slice(conclusion),
+  ];
+}
+
 export default function PatientStories() {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const timer = useRef<number | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const advance = useCallback(() => setI((value) => (value + 1) % stories.length), []);
+  const motionAllowed = useHumanCarouselMotion(playing && !hovered, AUTO_MS, advance);
+  const autoplayActive = motionAllowed && playing && !hovered;
 
-  const go = useCallback((n: number) => setI(((n % stories.length) + stories.length) % stories.length), []);
-
-  // Otomatik ilerleme: oynuyorsa AUTO_MS'de bir sonraki hikâye; sekme gizliyken durur
-  useEffect(() => {
-    if (!playing) return;
-    const start = () => {
-      stop();
-      timer.current = window.setInterval(() => setI((v) => (v + 1) % stories.length), AUTO_MS);
-    };
-    const stop = () => {
-      if (timer.current) window.clearInterval(timer.current);
-      timer.current = null;
-    };
-    const vis = () => (document.hidden ? stop() : start());
-    start();
-    document.addEventListener("visibilitychange", vis);
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", vis);
-    };
-  }, [playing, i]);
+  const go = (index: number) => {
+    setPlaying(false);
+    setI(index);
+  };
 
   return (
     <section aria-labelledby="stories-heading" className="bg-white pt-24 pb-32 text-text-strong max-md:pt-14 max-md:pb-20 [[data-theme=dark]_&]:bg-black">
-      {/* Başlık: kart sırasıyla aynı hiza; ilk satır kırmızı şeritli */}
       <Reveal threshold={0.5} className="mx-auto w-[min(1120px,100vw-2*var(--edge))]">
         <h2 id="stories-heading" className="text-[64px] font-semibold leading-[1.12] tracking-[-0.035em] max-md:text-[34px]">
           <span
@@ -93,70 +85,74 @@ export default function PatientStories() {
         </p>
       </Reveal>
 
-      {/* Kart: sabit yükseklik, içinde yatay kayan hikâyeler */}
-      <Reveal threshold={0.25} className="mx-auto mt-14 w-[min(1120px,100vw-2*var(--edge))]">
-        <div className="relative h-[640px] overflow-hidden rounded-[28px] bg-[#f5f5f7] max-md:h-[820px] [[data-theme=dark]_&]:bg-[#1d1d1f]" aria-live="polite">
-          {/* Hikâyeler üst üste; yalnızca aktif olan görünür, geçiş yerinde çapraz solma (kayma yok) */}
-          <div className="relative h-full">
-            {stories.map((s, k) => (
-              <article
-                key={s.key}
-                className="absolute inset-0 flex h-full w-full max-md:flex-col-reverse"
-                aria-hidden={k !== i}
-                style={{
-                  opacity: k === i ? 1 : 0,
-                  visibility: k === i ? "visible" : "hidden",
-                  transition: `opacity ${SLIDE_MS}ms ${EASE}, visibility 0s linear ${k === i ? 0 : SLIDE_MS}ms`,
-                }}
+      <div
+        role="group"
+        aria-roledescription="carousel"
+        aria-labelledby="stories-heading"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <Reveal threshold={0.25} className={`${styles.frame} mx-auto mt-14 w-[min(1120px,100vw-2*var(--edge))]`}>
+          <div className={styles.card} aria-live={autoplayActive ? "off" : "polite"}>
+            <div className={styles.slides}>
+              {stories.map((story, index) => (
+                <article
+                  key={story.key}
+                  id={`human-story-${story.key}`}
+                  className={styles.slide}
+                  data-active={index === i}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${story.name}, ${index + 1} of ${stories.length}`}
+                  aria-hidden={index !== i}
+                  inert={index !== i}
+                >
+                  <div className={styles.copy}>
+                    <div className={`${styles.storyText} text-text-secondary`}>
+                      <strong className={`${styles.lead} font-semibold text-text-strong`}>{story.lead}</strong>{" "}
+                      {storyParagraphs(story).map((paragraph, part) => (
+                        <Fragment key={part}>
+                          <p className={styles.paragraph}>{paragraph}</p>
+                          {part < 2 ? " " : null}
+                        </Fragment>
+                      ))}
+                    </div>
+                  </div>
+                  <div className={styles.photo}>
+                    <Image src={story.image} alt={story.name} fill sizes="(max-width: 767px) calc(100vw - 32px), 560px" className="object-cover" priority={index === 0} />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-10 flex items-center justify-center gap-3">
+          <div className="flex h-12 items-center rounded-full bg-[#f5f5f7] px-3 text-text-strong [[data-theme=dark]_&]:bg-[#1d1d1f]" role="group" aria-label="Choose a story">
+            {stories.map((story, index) => (
+              <button
+                key={story.key}
+                type="button"
+                aria-pressed={index === i}
+                aria-controls={`human-story-${story.key}`}
+                aria-label={`Show ${story.name}’s story`}
+                onFocus={() => setPlaying(false)}
+                onClick={() => go(index)}
+                className={styles.dotButton}
               >
-                {/* Sol: hikâye */}
-                <div className="flex w-1/2 flex-col justify-center px-14 max-md:w-full max-md:flex-1 max-md:px-6 max-md:py-6">
-                  <p className="text-[19px] leading-[1.45] text-text-secondary max-md:text-[15px]">
-                    <strong className="font-semibold text-text-strong">{s.lead}</strong> {s.text}
-                  </p>
-                </div>
-                {/* Sağ: fotoğraf */}
-                <div className="relative w-1/2 max-md:h-[300px] max-md:w-full max-md:shrink-0">
-                  <Image src={s.image} alt={s.name} fill sizes="560px" className="object-cover" priority={k === 0} />
-                </div>
-              </article>
+                <span className={styles.dot} aria-hidden="true" />
+              </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setPlaying((value) => !value)}
+            aria-label={playing ? "Pause stories" : "Play stories"}
+            className={`${styles.playButton} flex h-12 w-12 items-center justify-center rounded-full bg-[#f5f5f7] text-text-strong transition-colors duration-200 hover:bg-[#e8e8ed] [[data-theme=dark]_&]:bg-[#1d1d1f] [[data-theme=dark]_&]:hover:bg-[#2a2a2d]`}
+          >
+            {playing ? <Pause size={16} weight="fill" /> : <Play size={16} weight="fill" />}
+          </button>
         </div>
-      </Reveal>
-
-      {/* Kontroller: hap içinde noktalar + oynat/durdur */}
-      <div className="mt-10 flex items-center justify-center gap-3">
-        <div className="flex h-12 items-center gap-3 rounded-full bg-[#f5f5f7] px-5 text-text-strong [[data-theme=dark]_&]:bg-[#1d1d1f]" role="tablist" aria-label="Stories">
-          {stories.map((s, k) => (
-            <button
-              key={s.key}
-              type="button"
-              role="tab"
-              aria-selected={k === i}
-              aria-label={s.name}
-              onClick={() => go(k)}
-              className="flex h-6 items-center"
-            >
-              <span
-                className="block h-[7px] rounded-full bg-current"
-                style={{
-                  width: k === i ? 40 : 7,
-                  opacity: k === i ? 1 : 0.4,
-                  transition: `width 480ms ${EASE}, opacity 320ms ${EASE}`,
-                }}
-              />
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => setPlaying((v) => !v)}
-          aria-label={playing ? "Pause" : "Play"}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f5f5f7] text-text-strong transition-colors duration-200 hover:bg-[#e8e8ed] [[data-theme=dark]_&]:bg-[#1d1d1f] [[data-theme=dark]_&]:hover:bg-[#2a2a2d]"
-        >
-          {playing ? <Pause size={16} weight="fill" /> : <Play size={16} weight="fill" />}
-        </button>
       </div>
     </section>
   );

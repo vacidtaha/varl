@@ -1,0 +1,129 @@
+
+@media (max-width: 767px) {
+  .page {
+    --edge: clamp(24px, 7.2vw, 32px);
+    --human-accent: #e90046;
+  }
+
+  .page h2 {
+    font-size: clamp(30px, 8.2vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .page h2 > span {
+    display: inline;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--human-accent);
+  }
+
+  .page h3 { text-wrap: balance; }
+
+  .hero {
+    height: auto;
+    border-radius: 0;
+  }
+
+  .heroTitle {
+    position: relative;
+    top: auto !important;
+    z-index: 1;
+    min-height: max(620px, 100lvh);
+    justify-content: center;
+    padding: 112px var(--edge) 88px;
+    text-shadow: none;
+  }
+
+  .heroTitle > div { padding: 0; text-shadow: none; }
+  .heroTitle svg { width: 76px; height: 76px; margin-bottom: 26px; }
+  .heroTitle .heroName { font-size: 24px; gap: 7px; }
+  .heroTitle .heroTagline {
+    max-width: 11ch;
+    margin: 20px auto 0;
+    font-size: clamp(38px, 10.8vw, 48px);
+    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .heartWaves { inset: 0 0 auto; height: max(620px, 100lvh); }
+  .heartWaves svg { width: 150vw; height: 150vw; }
+
+  .heroCopy {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    padding: 80px var(--edge) 0;
+    background: var(--surface-2);
+    color: var(--text-strong);
+    text-align: left;
+    text-shadow: none;
+    will-change: auto !important;
+  }
+
+  .heroCopy h2 { font-size: clamp(36px, 9.8vw, 44px); line-height: 1.06; }
+  .heroCopy p {
+    margin-top: 28px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    letter-spacing: -0.012em;
+  }
+
+  .knowing { margin-top: 0; padding-top: 80px; padding-bottom: 64px; }
+  .knowing h2 { margin-bottom: 32px; }
+  .cardTrack {
+    gap: 16px !important;
+    padding-inline: var(--edge) !important;
+    scroll-padding-inline: var(--edge);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .cardTrack:focus-visible { outline: 2px solid var(--human-accent); outline-offset: -2px; }
+  .knowingCard,
+  .focusCard { width: calc(100vw - 2 * var(--edge)) !important; scroll-snap-align: start; }
+  .knowingImage { height: auto !important; aspect-ratio: 4 / 5; border-radius: 24px; }
+  .knowingImage h3 { padding: 24px; font-size: 26px; line-height: 1.13; }
+  .cardCopy { margin-top: 28px; font-size: 18px; line-height: 1.5; letter-spacing: -.012em; }
+  .cardCopy strong { display: block; margin-bottom: 12px; font-size: 21px; line-height: 1.2; letter-spacing: -.025em; }
+  .carouselControls { margin-top: 28px; align-items: center; }
+  .carouselControls button { height: 44px; width: 44px; }
+
+  .why { padding: 48px var(--edge) 36px; }
+  .why > div > p { font-size: 15px; }
+  .why h2 { margin-top: 14px; font-size: clamp(42px, 11.3vw, 52px); line-height: 1.04; }
+  .lifeGrid { gap: 64px; }
+  .lifeGrid > article { min-width: 0; }
+  .lifeImage { width: 100%; height: auto; aspect-ratio: 1; min-height: 300px; padding: 24px 0; border-radius: var(--life-radius, 24px); }
+  .lifeImage svg { width: clamp(180px, 53vw, 240px); height: auto; }
+  .lifeImage h3 { padding-inline: 22px; font-size: 25px; line-height: 1.14; }
+
+  .solution { padding-top: 80px; padding-bottom: 80px; background: var(--bg); }
+  .solution p, .focusIntro p { font-size: 19px; line-height: 1.5; letter-spacing: -.012em; }
+  .solution > div > div:last-child { margin-top: 36px; gap: 32px; }
+  .solution > div > div:last-child > div:last-child p { font-size: 21px; line-height: 1.3; }
+  .focusIntro { padding-top: 72px; padding-bottom: 32px; }
+  .focusIntro > div { text-align: left; }
+  .focusIntro p { margin-top: 24px; }
+  .focusImage { height: auto !important; aspect-ratio: 3 / 4; border-radius: 24px; }
+  .focusImage h3 { padding: 28px 24px 0; font-size: 26px; line-height: 1.15; }
+  .focusImage > span:last-child { min-height: 44px; display: flex; align-items: center; padding-inline: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heartWaves svg { animation: none !important; }
+  .heroTitle { position: absolute; }
+  .page [style*="transition"] { transition-duration: .01ms !important; transition-delay: 0ms !important; }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .heroTitle { position: relative; }
+}
+
+@media (max-width: 767px) {
+  :global([data-theme="dark"]) .page { --human-accent: #ff5c8a; }
+}

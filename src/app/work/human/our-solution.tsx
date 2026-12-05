@@ -1,4 +1,5 @@
 import Reveal from "@/components/reveal";
+import styles from "./human.module.css";
 
 /**
  * Çözümümüz: sorunlardan (hikâyeler) çözüme geçiş; hemen ardından "Meet your digital twin" sahnesi başlar.
@@ -13,7 +14,7 @@ const paragraphs = [
 
 export default function OurSolution() {
   return (
-    <section aria-labelledby="solution-heading" className="bg-white pt-28 pb-36 text-text-strong max-md:pt-16 max-md:pb-20 [[data-theme=dark]_&]:bg-black">
+    <section aria-labelledby="solution-heading" className={`${styles.solution} bg-white pt-28 pb-36 text-text-strong max-md:pt-16 max-md:pb-20 [[data-theme=dark]_&]:bg-black`}>
       <div className="mx-auto w-[min(976px,100vw-2*var(--edge))]">
         <Reveal threshold={0.4}>
           <h2

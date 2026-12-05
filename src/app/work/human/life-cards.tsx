@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Reveal from "@/components/reveal";
+import styles from "./human.module.css";
+import GrowingLifeCard from "./growing-life-card";
 
 /**
  * "More days together" altındaki dört editoryal kart (Apple Environment düzeni): üstte tek renk, büyük köşeli
@@ -179,21 +181,23 @@ export default function LifeCards() {
   return (
     <section aria-label="Why we do this" className="bg-white pb-32 text-text-strong max-md:pb-20 [[data-theme=dark]_&]:bg-black">
       {/* Kart sıralarından biraz daha geniş: min(1280px, 100vw − 96px) */}
-      <div className="mx-auto grid w-[min(1280px,100vw-2*var(--edge))] grid-cols-2 gap-x-6 gap-y-14 max-md:grid-cols-1 max-md:gap-y-10">
+      <div className={`${styles.lifeGrid} mx-auto grid w-[min(1280px,100vw-2*var(--edge))] grid-cols-2 gap-x-6 gap-y-14 max-md:grid-cols-1 max-md:gap-y-10`}>
         {cards.map((c, i) => (
           <Reveal key={c.key} as="article" delay={(i % 2) * 140}>
-            <div
-              className="flex h-[440px] flex-col items-center justify-between overflow-hidden rounded-[28px] pt-9 pb-9 text-center max-md:h-[380px]"
-              style={{ background: c.bg, color: c.ink }}
-            >
-              <span className="flex flex-1 items-center justify-center">
-                {c.art(c.ink, c.bg)}
-              </span>
-              <h3 className="max-w-[420px] px-8 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] max-md:text-[24px]">
-                {c.title}
-              </h3>
-            </div>
-            <p className="mt-6 text-[15px] leading-snug text-text-secondary">
+            <GrowingLifeCard>
+              <div
+                className={`${styles.lifeImage} flex h-[440px] flex-col items-center justify-between overflow-hidden rounded-[28px] pt-9 pb-9 text-center max-md:h-[380px]`}
+                style={{ background: c.bg, color: c.ink }}
+              >
+                <span className="flex flex-1 items-center justify-center">
+                  {c.art(c.ink, c.bg)}
+                </span>
+                <h3 className="max-w-[420px] px-8 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] max-md:text-[24px]">
+                  {c.title}
+                </h3>
+              </div>
+            </GrowingLifeCard>
+            <p className={`${styles.cardCopy} mt-6 text-[15px] leading-snug text-text-secondary`}>
               <strong className="font-semibold text-text-strong">{c.lead}</strong>{" "}
               {c.text}
             </p>

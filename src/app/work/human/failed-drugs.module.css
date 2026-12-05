@@ -1,0 +1,28 @@
+.drum { --drug-row: 76px; }
+.drumWindow { height: calc(var(--drug-row) * 5); }
+.drumList { height: calc(var(--drug-row) * 5); transition: transform 700ms cubic-bezier(.4, 0, .6, 1); }
+.drumRow { height: var(--drug-row); }
+.drugName { display: block; transition: opacity 700ms cubic-bezier(.4, 0, .6, 1), transform 700ms cubic-bezier(.4, 0, .6, 1); }
+.control { display: flex; width: 44px; height: 44px; flex-shrink: 0; align-items: center; justify-content: center; }
+.control:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.statsStack { position: relative; min-height: 480px; }
+.statsSlide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 40px; opacity: 0; visibility: hidden; transition: opacity 420ms cubic-bezier(.4, 0, .6, 1), visibility 0s 700ms; }
+.statsSlide[data-active="true"] { opacity: 1; visibility: visible; transition-delay: 210ms, 0s; }
+
+@media (width < 768px) {
+  .eyebrow { max-width: 26ch; font-size: 15px; line-height: 1.45; }
+  .total { margin-top: 14px; margin-bottom: 14px; font-size: 64px; }
+  .totalCaption { font-size: 17px; line-height: 1.5; }
+  .drum { --drug-row: 64px; gap: 16px; }
+  .drugName { max-width: 100%; overflow-wrap: anywhere; font-size: clamp(22px, 6.5vw, 28px); line-height: 1.15; }
+  .statsStack { display: grid; min-height: 0; }
+  .statsSlide { position: relative; inset: auto; grid-area: 1 / 1; min-width: 0; justify-content: flex-start; gap: 28px; }
+  .statValue { min-width: 0; font-size: clamp(36px, 10vw, 44px); overflow-wrap: anywhere; }
+  .statText { font-size: 18px; line-height: 1.5; }
+  .footnote { margin-top: 24px; font-size: 14px; line-height: 1.5; }
+  .body { font-size: 19px; line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drumList, .drugName, .statsSlide { transition: none; }
+}

@@ -99,17 +99,17 @@ export default function RegionPicker({ current = "United States" }: { current?: 
           <button ref={closeRef} type="button" aria-label="Close region selector" onClick={close} className={styles.closeButton}>
             <X size={20} weight="light" aria-hidden="true" />
           </button>
+          <div className={styles.intro}>
+            <h2 className={styles.title}>Built for everyone. Tailored to where you are.</h2>
+            <p id={`${id}-description`} className={styles.description}>
+              Programs, technologies, and research access vary by country and
+              region, reflecting local regulations, clinical and biosafety
+              requirements, and infrastructure partnerships. Choose your
+              location to see what is available where you are.
+            </p>
+          </div>
           <div ref={scrollRef} className={styles.scroller}>
             <div className={styles.content}>
-              <div className={styles.intro}>
-                <h2 className={styles.title}>Built for everyone. Tailored to where you are.</h2>
-                <p id={`${id}-description`} className={styles.description}>
-                  Programs, technologies, and research access vary by country and
-                  region, reflecting local regulations, clinical and biosafety
-                  requirements, and infrastructure partnerships. Choose your
-                  location to see what is available where you are.
-                </p>
-              </div>
               {continents.map((continent) => (
                 <section key={continent.title} className={styles.continent}>
                   <h3 className={styles.continentTitle}>{continent.title}</h3>

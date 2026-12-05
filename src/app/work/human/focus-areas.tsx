@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import styles from "./human.module.css";
+import { useCardCarousel } from "./use-card-carousel";
 import { Brain, CaretLeft, CaretRight, Crosshair, HandHeart, Heartbeat, PuzzlePiece, type Icon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/reveal";
-import { slug } from "@/components/header-data";
 
 // Sayfadaki diğer sıralarla aynı hiza (Newsroom genişliği)
 const GAP = 20;
@@ -78,47 +78,7 @@ const areas: Area[] = [
  * alttan hafif karartma. Kartın altında kalın kısa cümle + açıklama. Yatay kayar, sağda oklar.
  */
 export default function FocusAreas() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const update = () => {
-      setAtStart(el.scrollLeft <= 1);
-      setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  // Her basışta tek kart, ease-in-out
-  const page = (dir: 1 | -1) => {
-    const el = ref.current;
-    if (!el) return;
-    const from = el.scrollLeft;
-    const max = el.scrollWidth - el.clientWidth;
-    const first = el.firstElementChild as HTMLElement | null;
-    const stepW = (first?.offsetWidth ?? W) + GAP;
-    const to = Math.max(0, Math.min(max, (Math.round(from / stepW) + dir) * stepW));
-    const dist = to - from;
-    if (Math.abs(dist) < 1) return;
-    const dur = Math.min(1000, 500 + Math.abs(dist) * 0.35);
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / dur);
-      el.scrollLeft = from + dist * ease(t);
-      if (t < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  const { ref, id, atStart, atEnd, page } = useCardCarousel();
 
   const arrow =
     "flex h-10 w-10 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-opacity duration-200 disabled:cursor-default disabled:opacity-35 enabled:cursor-pointer enabled:hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]";
@@ -127,16 +87,20 @@ export default function FocusAreas() {
     <section aria-label="Focus areas" className="bg-white pb-28 text-text-strong max-md:pb-16 [[data-theme=dark]_&]:bg-black">
       <div
         ref={ref}
-        className="flex items-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        id={id}
+        tabIndex={0}
+        aria-label="Explore focus areas"
+        className={`${styles.cardTrack} flex items-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
         style={{ gap: GAP, paddingLeft: SIDE, paddingRight: 24 }}
       >
         {areas.map((a, i) => {
           const Glyph = a.icon;
           return (
-            <Reveal key={a.key} as="article" delay={i * 90} className="shrink-0" style={{ width: `min(${W}px, 76vw)` }}>
+            <Reveal key={a.key} as="article" delay={i * 90} className={`${styles.focusCard} shrink-0`} style={{ width: `min(${W}px, 76vw)` }}>
               <Link
-                href={`/work/human/${slug(a.page)}`}
-                className="group relative flex flex-col items-center justify-between overflow-hidden rounded-[28px] bg-[#1d1d1f] text-center text-white [[data-theme=dark]_&]:bg-[#161618]"
+                href={`#human-focus-${a.key}`}
+                aria-label={`Read about ${a.name}`}
+                className={`${styles.focusImage} group relative flex flex-col items-center justify-between overflow-hidden rounded-[28px] bg-[#1d1d1f] text-center text-white [[data-theme=dark]_&]:bg-[#161618]`}
                 style={{ height: `min(${H}px, 101vw)` }}
               >
                 {a.image ? (
@@ -159,7 +123,7 @@ export default function FocusAreas() {
                   Learn more
                 </span>
               </Link>
-              <p className="mt-6 text-[17px] leading-snug text-text-secondary max-md:text-[15px]">
+              <p id={`human-focus-${a.key}`} className={`${styles.cardCopy} scroll-mt-20 mt-6 text-[17px] leading-snug text-text-secondary max-md:text-[15px]`}>
                 <strong className="font-semibold text-text-strong">{a.line.replace("\n", " ")}</strong> {a.text}
               </p>
             </Reveal>
@@ -167,11 +131,11 @@ export default function FocusAreas() {
         })}
       </div>
 
-      <div className="mt-10 flex justify-end gap-3" style={{ paddingInline: SIDE }}>
-        <button type="button" onClick={() => page(-1)} disabled={atStart} aria-label="Previous" className={arrow}>
+      <div className={`${styles.carouselControls} mt-10 flex justify-end gap-3`} style={{ paddingInline: SIDE }}>
+        <button type="button" aria-controls={id} onClick={() => page(-1)} disabled={atStart} aria-label="Previous" className={arrow}>
           <CaretLeft size={16} weight="bold" />
         </button>
-        <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={arrow}>
+        <button type="button" aria-controls={id} onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={arrow}>
           <CaretRight size={16} weight="bold" />
         </button>
       </div>
