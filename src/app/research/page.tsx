@@ -10,6 +10,14 @@ import {
   BookOpen,
   Books,
   Certificate,
+  Check,
+  Handshake,
+  Heartbeat,
+  Info,
+  ListMagnifyingGlass,
+  MagnifyingGlass,
+  Seal,
+  UsersThree,
   FileText,
   Flask,
   Highlighter,
@@ -18,6 +26,8 @@ import {
   Quotes,
   Scroll,
 } from "@phosphor-icons/react/dist/ssr";
+
+import { slug } from "@/components/header-data";
 
 export const metadata: Metadata = { title: "Research — VARL" };
 
@@ -90,6 +100,109 @@ const cards: { id?: string; title: string; href: string; text: string; panel: Re
 /* ───── Kaynak simgeleri: veri silindiri, terminal penceresi, pano ve kitaplar. Hepsi 100×100 kutuda ───── */
 
 const ART = "h-[104px] w-[104px]";
+
+// Collaborations: kesişen iki daire (ortak alan), ortada el sıkışma
+function CollabArt() {
+  return (
+    <span className={`relative flex items-center justify-center ${ART}`}>
+      <svg viewBox="0 0 100 100" className="absolute inset-0">
+        <defs>
+          <linearGradient id="c1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#5aa0ff" />
+            <stop offset="1" stopColor="#0a6cff" />
+          </linearGradient>
+          <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#3fd4e8" />
+            <stop offset="1" stopColor="#0aa5b8" />
+          </linearGradient>
+        </defs>
+        <circle cx="36" cy="50" r="33" fill="url(#c1)" />
+        <circle cx="64" cy="50" r="33" fill="url(#c2)" fillOpacity="0.92" />
+      </svg>
+      <Handshake weight="fill" size={44} className="relative text-white" />
+    </span>
+  );
+}
+
+// Clinical Studies: Apple Health gibi — beyaz uygulama simgesi, içinde pembe nabız
+function ClinicalArt() {
+  return (
+    <span
+      className={`flex items-center justify-center rounded-[24px] bg-white text-[#ff2f6a] ${ART}`}
+    >
+      <Heartbeat weight="fill" size={60} />
+    </span>
+  );
+}
+
+// Research Standards: yeşil mühür, üstünde beyaz onay
+function StandardsArt() {
+  return (
+    <span
+      className={`relative flex items-center justify-center text-[#22c55e] ${ART}`}
+    >
+      <Seal weight="fill" size={104} className="absolute inset-0" />
+      <Check weight="bold" size={44} className="relative text-white" />
+    </span>
+  );
+}
+
+// Research News: köşesi kıvrık belge (Apple Sample Code simgesi gibi), turuncu; içinde gazete
+function NewsArt() {
+  return (
+    <span className={`relative flex items-center justify-center ${ART}`}>
+      <svg viewBox="0 0 100 100" className="absolute inset-0">
+        <defs>
+          <linearGradient id="n1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#ff9a4d" />
+            <stop offset="1" stopColor="#ff6a0a" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M22 4h38l22 22v64a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6Z"
+          fill="url(#n1)"
+        />
+        <path d="M60 4v16a6 6 0 0 0 6 6h16Z" fill="#fff" fillOpacity="0.45" />
+      </svg>
+      <Newspaper weight="fill" size={40} className="relative mt-4 text-white" />
+    </span>
+  );
+}
+
+// Research Careers: kimlik kartı — çivit kart, üstte klips, fotoğraf dairesi ve iki satır
+function CareersArt() {
+  return (
+    <svg viewBox="0 0 100 100" className={ART}>
+      <defs>
+        <linearGradient id="k1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7d7bff" />
+          <stop offset="1" stopColor="#5856d6" />
+        </linearGradient>
+      </defs>
+      <rect x="24" y="12" width="52" height="82" rx="10" fill="url(#k1)" />
+      <rect x="41" y="4" width="18" height="14" rx="4" fill="#3634a3" />
+      <circle cx="50" cy="42" r="12" fill="#fff" />
+      <rect
+        x="34"
+        y="62"
+        width="32"
+        height="6"
+        rx="3"
+        fill="#fff"
+        fillOpacity="0.95"
+      />
+      <rect
+        x="39"
+        y="74"
+        width="22"
+        height="6"
+        rx="3"
+        fill="#fff"
+        fillOpacity="0.6"
+      />
+    </svg>
+  );
+}
 
 // Data: veri silindiri — camgöbeği, üst kapak açık, gövdede iki bant
 function DataArt() {
@@ -235,6 +348,62 @@ function LibraryArt() {
     </svg>
   );
 }
+
+// Header'daki "More from Research": Apple Downloads "Design essentials" düzeni — dikey kart, üstte gri panelde
+// simge, altta başlık, açıklama ve küçük simgeli mavi bağlantılar
+type CardLink = { label: string; icon: Icon };
+const moreFrom: {
+  title: string;
+  art: ReactNode;
+  text: string;
+  links: CardLink[];
+}[] = [
+  {
+    title: "Collaborations",
+    art: <CollabArt />,
+    text: "Partner with our programs, share facilities, and take on questions no single lab can answer alone.",
+    links: [
+      { label: "View current partners", icon: UsersThree },
+      { label: "Learn more", icon: Info },
+    ],
+  },
+  {
+    title: "Clinical Studies",
+    art: <ClinicalArt />,
+    text: "Studies in progress and completed, with protocol, eligibility, and status published for every one.",
+    links: [
+      { label: "Browse studies", icon: ListMagnifyingGlass },
+      { label: "Learn more", icon: Info },
+    ],
+  },
+  {
+    title: "Research Standards",
+    art: <StandardsArt />,
+    text: "How we validate, review, and reproduce results before we call them findings.",
+    links: [
+      { label: "Read the standards", icon: FileText },
+      { label: "Learn more", icon: Info },
+    ],
+  },
+  {
+    title: "Research News",
+    art: <NewsArt />,
+    text: "Updates from across our programs: new results, new tools, and what changed because of them.",
+    links: [
+      { label: "Read the latest", icon: Article },
+      { label: "Learn more", icon: Info },
+    ],
+  },
+  {
+    title: "Research Careers",
+    art: <CareersArt />,
+    text: "Join the people asking these questions. Roles across biology, engineering, data, and clinical research.",
+    links: [
+      { label: "View open roles", icon: MagnifyingGlass },
+      { label: "Learn more", icon: Info },
+    ],
+  },
+];
 
 // Research Resources: gri kutu, ortada simge, altta mavi etiket
 const resources: { id: string; title: string; art: ReactNode }[] = [
@@ -459,6 +628,58 @@ export default function Research() {
           ))}
         </div>
       </section>
+      {/* More from Research: dikey kartlar, 3 sütun */}
+      <section id="more-from-research" className="mt-8 scroll-mt-[80px] bg-[#f5f5f7] py-24 [[data-theme=dark]_&]:bg-[#161618]">
+        <div className="mx-auto max-w-[1040px] px-8">
+          <h2 className="text-[32px] md:text-[40px] font-semibold leading-none tracking-[-0.03em] text-text-strong">
+            More from Research
+          </h2>
+          {/* Esnek sarma: 3 sütun genişliğinde kartlar, eksik son sıra ortalanır */}
+          <div className="mt-10 flex flex-wrap justify-center gap-5">
+            {moreFrom.map(({ title, art, text, links }) => {
+              const id = slug(title);
+              const href = `/research#${id}`;
+              return (
+                <div
+                  key={title}
+                  id={id}
+                  className="flex w-full max-w-[312px] scroll-mt-[80px] flex-col overflow-hidden rounded-[20px] bg-white [[data-theme=dark]_&]:bg-[#1d1d1f]"
+                >
+                  <div className="flex h-[180px] items-center justify-center bg-[#ececee] [[data-theme=dark]_&]:bg-[#2c2c2e]">
+                    {art}
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-text-strong">
+                      {title}
+                    </h3>
+                    <p className="mt-2 mb-8 text-[15px] leading-snug text-text-secondary">
+                      {text}
+                    </p>
+                    <ul className="mt-auto flex flex-col gap-2 pt-5">
+                      {links.map(({ label, icon: LinkGlyph }) => (
+                        <li key={label}>
+                          <Link
+                            href={href}
+                            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-blue hover:underline"
+                          >
+                            <LinkGlyph
+                              size={16}
+                              weight="regular"
+                              aria-hidden="true"
+                            />
+                            {label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Research Resources: küçük kutular, 4 sütun */}
       <section id="resources" className="mx-auto max-w-[1040px] scroll-mt-[80px] px-8 pt-16 pb-6">
         <h2 className="text-[40px] font-semibold leading-none tracking-[-0.03em] text-text-strong">

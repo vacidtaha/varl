@@ -22,6 +22,13 @@ const nextConfig: NextConfig = {
       { source: "/technology/system-status", destination: "/research", permanent: true },
       { source: "/technology/:path*", destination: "/research", permanent: true },
 
+      // Restored Research topics remain accessible from existing navigation links.
+      { source: "/research/collaborations", destination: "/research#collaborations", permanent: true },
+      { source: "/research/clinical-studies", destination: "/research#clinical-studies", permanent: true },
+      { source: "/research/research-standards", destination: "/research#research-standards", permanent: true },
+      { source: "/research/research-news", destination: "/research#research-news", permanent: true },
+      { source: "/research/research-careers", destination: "/research#research-careers", permanent: true },
+
       // Keep existing Research links working while their content lives on the overview.
       { source: "/research/research-programs", destination: "/research#programs", permanent: true },
       { source: "/research/methods", destination: "/research#methods", permanent: true },
