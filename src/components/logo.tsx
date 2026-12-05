@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-// Header uses a plain VARL wordmark. The large Company signature is preserved.
+// Header uses the V&v wordmark. The large Company signature is preserved.
 const LARGE = "url(/photos/vacid-wordmark.png)";
 
 const mask = (url: string): CSSProperties => ({
@@ -19,9 +19,9 @@ export function Logo({ className = "", large = false }: { className?: string; la
     return (
       <span
         aria-hidden="true"
-        className={`block text-[26px] font-semibold leading-none tracking-[-0.065em] text-text-strong transition-colors duration-[240ms] [[data-tinted]_&]:text-white ${className}`}
+        className={`block text-[30px] font-semibold leading-none tracking-[-0.055em] text-text-strong transition-colors duration-[240ms] [[data-tinted]_&]:text-white ${className}`}
       >
-        VARL
+        V&amp;v
       </span>
     );
   }

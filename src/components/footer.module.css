@@ -1,7 +1,7 @@
 .navigation { color: var(--text-secondary); }
 .inner { max-width: 1600px; margin-inline: auto; padding: 52px clamp(24px, 4vw, 64px) 36px; }
 .layout { display: grid; grid-template-columns: clamp(150px, 14vw, 210px) minmax(0, 1fr); align-items: start; gap: clamp(48px, 6vw, 96px); }
-.wordmark { width: fit-content; color: var(--text-strong); font-size: clamp(56px, 5.2vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -0.055em; }
+.wordmark { width: fit-content; color: var(--text-strong); font-size: clamp(60px, 5.8vw, 82px); font-weight: 600; line-height: 1; letter-spacing: -0.055em; }
 .nav { min-width: 0; }
 .columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px); }
 .column { display: flex; flex-direction: column; gap: 44px; min-width: 0; }
@@ -25,7 +25,7 @@
 .mobileGroups { display: none; }
 @media (max-width: 800px) {
   .inner { padding: 36px 20px 28px; }
-  .wordmark { font-size: 36px; }
+  .wordmark { font-size: 44px; }
   .layout { gap: 28px; }
   .columns { display: none; }
   .mobileGroups { display: block; }
