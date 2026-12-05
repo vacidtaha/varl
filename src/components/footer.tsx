@@ -214,7 +214,7 @@ export default function Footer() {
             <ThemeSwitch />
           </div>
           <p className={styles.copyright}>
-            Copyright © {new Date().getFullYear()} VARL Inc. All rights reserved.
+            Copyright © 2027 VARL Inc. All rights reserved.
           </p>
           <nav aria-label="Legal" className={styles.legal}>
             <ul>

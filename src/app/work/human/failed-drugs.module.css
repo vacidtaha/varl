@@ -1,4 +1,7 @@
 .drum { --drug-row: 76px; }
+.mobileGallery { display: none; }
+.body { font-size: 18px; line-height: 1.5; }
+.control:disabled { opacity: .3; cursor: default; }
 .drumWindow { height: calc(var(--drug-row) * 5); }
 .drumList { height: calc(var(--drug-row) * 5); transition: transform 700ms cubic-bezier(.4, 0, .6, 1); }
 .drumRow { height: var(--drug-row); }
@@ -10,17 +13,38 @@
 .statsSlide[data-active="true"] { opacity: 1; visibility: visible; transition-delay: 210ms, 0s; }
 
 @media (width < 768px) {
+  .desktopGallery { display: none; }
+  .mobileGallery { display: block; position: relative; }
+  .mobileControls { position: absolute; top: 0; right: 0; z-index: 1; display: flex; gap: 6px; }
+  .mobileTrack {
+    position: relative; display: flex; gap: 24px; overflow-x: auto;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobileTrack::-webkit-scrollbar { display: none; }
+  .mobileTrack:focus-visible { outline: 2px solid #e90046; outline-offset: 4px; }
+  .mobileSlide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .mobileName {
+    display: flex; align-items: center; min-height: 64px; padding: 0 102px 20px 0;
+    font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere;
+  }
+  .mobileName[data-long] { font-size: clamp(17px, 4.8vw, 21px); }
+  .mobileStats { display: grid; gap: 24px; }
+  .mobileValue { display: flex; align-items: center; gap: 12px; }
+  .mobileValue svg { flex-shrink: 0; color: #ff0a54; }
+  .mobileValue p { margin: 0; font-size: 36px; font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .mobileText { margin: 10px 0 0; color: var(--text-secondary); font-size: 15px; line-height: 1.45; letter-spacing: -.01em; }
   .eyebrow { max-width: 26ch; font-size: 15px; line-height: 1.45; }
-  .total { margin-top: 14px; margin-bottom: 14px; font-size: 64px; }
-  .totalCaption { font-size: 17px; line-height: 1.5; }
+  .total { margin-top: 14px; margin-bottom: 14px; font-size: 56px; }
+  .totalCaption { font-size: 15px; line-height: 1.5; }
   .drum { --drug-row: 64px; gap: 16px; }
   .drugName { max-width: 100%; overflow-wrap: anywhere; font-size: clamp(22px, 6.5vw, 28px); line-height: 1.15; }
   .statsStack { display: grid; min-height: 0; }
   .statsSlide { position: relative; inset: auto; grid-area: 1 / 1; min-width: 0; justify-content: flex-start; gap: 28px; }
   .statValue { min-width: 0; font-size: clamp(36px, 10vw, 44px); overflow-wrap: anywhere; }
-  .statText { font-size: 18px; line-height: 1.5; }
-  .footnote { margin-top: 24px; font-size: 14px; line-height: 1.5; }
-  .body { font-size: 19px; line-height: 1.5; }
+  .statText { font-size: 16px; line-height: 1.5; }
+  .footnote { margin-top: 24px; font-size: 12px; line-height: 1.5; }
+  .body { font-size: 16px; line-height: 1.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {

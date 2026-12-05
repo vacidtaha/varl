@@ -1,8 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   CaretDown,
+  CaretLeft,
+  CaretRight,
   CaretUp,
   CurrencyDollar,
   Flask,
@@ -247,12 +249,61 @@ export default function FailedDrugs() {
   const i = ((n % drugs.length) + drugs.length) % drugs.length;
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
+  const [inView, setInView] = useState(false);
+  const gallery = useRef<HTMLDivElement>(null);
+  const desktop = useRef<HTMLDivElement>(null);
+  const [mobileIndex, setMobileIndex] = useState(0);
   const advance = useCallback(() => setN((value) => value + 1), []);
-  const motionAllowed = useHumanCarouselMotion(playing && !hovered, STEP_MS, advance);
-  const autoplayActive = motionAllowed && playing && !hovered;
+  const motionAllowed = useHumanCarouselMotion(playing && !hovered && inView, STEP_MS, advance);
+  const autoplayActive = motionAllowed && playing && !hovered && inView;
   const choose = (direction: number) => {
     setPlaying(false);
     setN((value) => value + direction);
+  };
+  useEffect(() => {
+    const element = desktop.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const track = gallery.current;
+    if (!track) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (!track.clientWidth) return;
+      const cards = Array.from(track.children) as HTMLElement[];
+      const origin = cards[0]?.offsetLeft ?? 0;
+      let closest = 0;
+      cards.forEach((card, index) => {
+        if (Math.abs(card.offsetLeft - origin - track.scrollLeft) < Math.abs(cards[closest].offsetLeft - origin - track.scrollLeft)) closest = index;
+      });
+      setMobileIndex(previous => previous === closest ? previous : closest);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(track);
+    track.addEventListener("scroll", schedule, { passive: true });
+    update();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      track.removeEventListener("scroll", schedule);
+    };
+  }, []);
+
+  const moveMobile = (direction: number) => {
+    const track = gallery.current;
+    if (!track) return;
+    const cards = Array.from(track.children) as HTMLElement[];
+    const origin = cards[0]?.offsetLeft ?? 0;
+    const current = Math.round(track.scrollLeft / Math.max(1, (cards[1]?.offsetLeft ?? track.clientWidth) - origin));
+    const target = cards[Math.max(0, Math.min(drugs.length - 1, current + direction))];
+    if (!target) return;
+    track.scrollTo({ left: target.offsetLeft - origin, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   const step = `${styles.control} rounded-full bg-[color-mix(in_srgb,var(--text)_8%,transparent)] text-text transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--text)_13%,transparent)]`;
   // Toplam: açıklanan tutarlar (5.8 + 4.9 + 3.5 + 1.85 + 1.7 + 1.0 + 0.49 ≈ 19.2)
@@ -308,7 +359,8 @@ export default function FailedDrugs() {
 
         <Reveal threshold={0.2} className="mt-14 max-md:mt-10">
           <div
-            className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16 max-md:grid-cols-1 max-md:gap-8"
+            ref={desktop}
+            className={`${styles.desktopGallery} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16`}
             role="group"
             aria-roledescription="carousel"
             aria-label="Drug development examples"
@@ -316,9 +368,9 @@ export default function FailedDrugs() {
             onMouseLeave={() => setHovered(false)}
             onFocusCapture={() => setPlaying(false)}
           >
-            {/* Çark: solda yukarı/aşağı okları (Principles panelindeki gibi), yanında adlar sayfa zemininde döner */}
+            {/* The wheel keeps its controls on the right. */}
             <div className={`${styles.drum} flex min-w-0 items-center gap-6`}>
-              <div className="flex shrink-0 flex-col gap-2">
+              <div className="order-2 flex shrink-0 flex-col gap-2">
                 <button
                   type="button"
                   aria-label="Previous drug"
@@ -429,6 +481,43 @@ export default function FailedDrugs() {
                 </div>
               ))}
             </div>
+          </div>
+          <div className={styles.mobileGallery} role="group" aria-roledescription="carousel" aria-label="Drug development examples">
+            <div className={styles.mobileControls}>
+              <button type="button" aria-label="Previous drug" aria-controls="human-drug-gallery" className={step} disabled={mobileIndex === 0} onClick={() => moveMobile(-1)}>
+                <CaretLeft size={14} weight="bold" aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Next drug" aria-controls="human-drug-gallery" className={step} disabled={mobileIndex === drugs.length - 1} onClick={() => moveMobile(1)}>
+                <CaretRight size={14} weight="bold" aria-hidden="true" />
+              </button>
+            </div>
+            <div ref={gallery} id="human-drug-gallery" className={styles.mobileTrack} tabIndex={0} aria-label="Swipe to explore drug development examples" onKeyDown={event => {
+              if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                moveMobile(event.key === "ArrowRight" ? 1 : -1);
+              }
+            }}>
+              {drugs.map((drug, index) => (
+                <article key={drug.name} className={styles.mobileSlide} role="group" aria-roledescription="slide" aria-label={drug.name} aria-hidden={index !== mobileIndex}>
+                  <h3 className={styles.mobileName} data-long={drug.name.length > 14 || undefined}>{drug.name}</h3>
+                  <div className={styles.mobileStats}>
+                    {drug.stats.map((stat, statIndex) => {
+                      const Glyph = stat.icon;
+                      return (
+                        <div key={statIndex}>
+                          <div className={styles.mobileValue}>
+                            <Glyph size={34} weight="light" aria-hidden="true" />
+                            <p>{stat.value}</p>
+                          </div>
+                          <p className={styles.mobileText}>{stat.text}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="sr-only" aria-live="polite" aria-atomic="true">{drugs[mobileIndex].name}</p>
           </div>
           <p className={`${styles.footnote} mt-4 text-[13px] leading-snug text-text-tertiary`}>
             Figures are acquisition prices or impairment charges disclosed by
