@@ -48,7 +48,7 @@
 .readMore:hover { opacity: .75; }
 .home a:focus-visible { outline: 2px solid var(--text); outline-offset: 5px; }
 
-.humanButton {
+.primaryButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -64,9 +64,9 @@
   text-align: center;
   transition: background-color 160ms ease;
 }
-.humanButton:hover { background: #0077ed; }
-.humanButton:active { background: #006edb; }
-.home .humanButton:focus-visible { outline-color: #0071e3; }
+.primaryButton:hover { background: #0077ed; }
+.primaryButton:active { background: #006edb; }
+.home .primaryButton:focus-visible { outline-color: #0071e3; }
 
 
 .discovery {

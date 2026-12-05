@@ -50,7 +50,7 @@ export default function Home() {
             regenerate damaged tissue and restore what illness or injury has
             taken away.
           </p>
-          <Link href="/work/human" className={styles.humanButton}>Discover VARL Human</Link>
+          <Link href="/work/human" className={styles.primaryButton}>Discover VARL Human</Link>
         </div>
       </article>
       </div>
@@ -75,7 +75,7 @@ export default function Home() {
             building. We bring different minds to the same table, question our
             own assumptions and consider the consequences of what we create.
           </p>
-          <Link href="/company" className={styles.readMore}>Get to know VARL</Link>
+          <Link href="/company" className={styles.primaryButton}>Get to know VARL</Link>
         </div>
       </section>
     </main>
