@@ -107,14 +107,43 @@
   .page [data-company-governance] p { margin-top: 24px; font-size: 16px; line-height: 1.55; }
 }
 
-/* Small screens show the careers introduction as a readable image story, without
-   the desktop's long pinned scene or viewport-height changes as Safari's bars move. */
-@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+/* Stable large viewport geometry keeps the pinned scene full-height while
+   Safari's bars move. Only the image's clipping window changes during scroll. */
+@media (max-width: 767px) {
+  .page [data-company-careers-scroll] { height: 250vh !important; height: 250lvh !important; }
+  .page [data-company-careers-scene] { height: 100vh; height: 100lvh; }
+  .page [data-company-section="careers-intro"] [data-company-careers-title] { margin: 0; padding-inline: var(--edge); font-size: clamp(44px, 11vw, 64px); line-height: 1.08; will-change: opacity; }
+  .page [data-company-careers-photo] {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    clip-path: inset(49% 18% round 22px);
+    will-change: clip-path, opacity;
+  }
+  .page [data-company-careers-photo] > img { transform: scale(var(--careers-image-scale, 1.06)); will-change: transform; }
+  .page [data-company-careers-caption] {
+    top: auto !important;
+    bottom: max(40px, calc(100lvh - 100svh + 32px + env(safe-area-inset-bottom, 0px)));
+    padding-inline: var(--edge);
+    translate: none !important;
+    transform: translateY(18px);
+    font-size: clamp(28px, 7.5vw, 34px);
+    line-height: 1.12;
+    text-wrap: balance;
+    will-change: transform, opacity;
+  }
+}
+
+/* Reduced motion keeps every part of the story visible without a pinned scene. */
+@media (prefers-reduced-motion: reduce) {
   .page [data-company-careers-scroll] { height: auto !important; }
   .page [data-company-careers-scene] { position: relative; height: auto; flex-direction: column; padding-top: 64px; }
-  .page [data-company-section="careers-intro"] [data-company-careers-title] { position: relative; margin-bottom: 48px; padding-inline: var(--edge); font-size: clamp(44px, 11vw, 64px); line-height: 1.08; }
-  .page [data-company-careers-photo] { width: 100% !important; height: auto !important; min-height: 400px; max-height: 760px; aspect-ratio: 4 / 5; opacity: 1 !important; border-radius: 0 !important; will-change: auto; }
-  .page [data-company-careers-caption] { top: auto !important; bottom: 36px; transform: none; padding-inline: var(--edge); opacity: 1 !important; font-size: clamp(28px, 7.5vw, 42px); line-height: 1.12; text-wrap: balance; }
+  .page [data-company-section="careers-intro"] [data-company-careers-title] { position: relative; margin-bottom: 48px; padding-inline: var(--edge); opacity: 1 !important; font-size: clamp(44px, 11vw, 64px); line-height: 1.08; will-change: auto; }
+  .page [data-company-careers-photo] { position: relative; inset: auto; width: 100% !important; height: auto !important; min-height: 400px; max-height: 760px; aspect-ratio: 4 / 5; opacity: 1 !important; border-radius: 0 !important; clip-path: none !important; will-change: auto; }
+  .page [data-company-careers-photo] > img { transform: none; will-change: auto; }
+  .page [data-company-careers-caption] { top: auto !important; bottom: 36px; translate: none !important; transform: none !important; padding-inline: var(--edge); opacity: 1 !important; font-size: clamp(28px, 7.5vw, 42px); line-height: 1.12; text-wrap: balance; will-change: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
