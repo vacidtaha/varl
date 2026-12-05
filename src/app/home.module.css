@@ -52,13 +52,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  margin-top: 20px;
-  padding: 11px 21px;
+  min-height: 36px;
+  margin-top: 18px;
+  padding: 8px 17px;
   border-radius: 980px;
   background: #0071e3;
   color: #fff;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 20px;
   text-align: center;

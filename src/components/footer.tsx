@@ -16,6 +16,7 @@ import RegionPicker from "@/components/region-picker";
 import ThemeSwitch from "@/components/theme-switch";
 import FooterNavigation, { type FooterGroup } from "@/components/footer-accordion";
 import styles from "./footer.module.css";
+import { Wordmark } from "./wordmark";
 
 const socials = [
   { href: "https://x.com/varl", label: "X", Icon: XLogo },
@@ -213,7 +214,7 @@ export default function Footer() {
       <div className={styles.navigation}>
         <div className={styles.inner}>
           <div className={styles.layout}>
-            <Link href="/" aria-label="VARL home" className={styles.wordmark}>VARL</Link>
+            <Link href="/" aria-label="VARL home" className={styles.wordmark}><Wordmark className="block" /></Link>
             <nav aria-label="Footer" className={styles.nav}>
               <FooterNavigation groups={groups} />
             </nav>

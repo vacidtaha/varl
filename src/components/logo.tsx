@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Wordmark } from "./wordmark";
 
 // Header uses the VARL wordmark. The large Company signature is preserved.
 const LARGE = "url(/photos/vacid-wordmark.png)";
@@ -17,12 +18,9 @@ const mask = (url: string): CSSProperties => ({
 export function Logo({ className = "", large = false }: { className?: string; large?: boolean }) {
   if (!large) {
     return (
-      <span
-        aria-hidden="true"
-        className={`block text-[26px] font-medium leading-none tracking-[-0.05em] text-text-strong transition-colors duration-[240ms] [[data-tinted]_&]:text-white ${className}`}
-      >
-        VARL
-      </span>
+      <Wordmark
+        className={`block text-[26px] text-text-strong transition-colors duration-[240ms] [[data-tinted]_&]:text-white ${className}`}
+      />
     );
   }
 
