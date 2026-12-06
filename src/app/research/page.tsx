@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Icon } from "@phosphor-icons/react";
@@ -28,6 +27,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 
 import { slug } from "@/components/header-data";
+import { Wordmark } from "@/components/wordmark";
 import styles from "./research.module.css";
 
 export const metadata: Metadata = { title: "Research — VARL" };
@@ -548,13 +548,7 @@ export default function Research() {
       <section className={styles.primary} aria-label="Our research">
         <Link id="programs" href={programs.href} className={styles.programs}>
           <div className={styles.programsImage}>
-            <Image
-              src="/photos/varl-logo.png"
-              alt=""
-              fill
-              sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1040px) 50vw, 488px"
-              className="object-cover object-center"
-            />
+            <Wordmark className="h-auto w-[70%] text-white" />
           </div>
           <div className={styles.programsCopy}>
             <h2>{programs.title}</h2>

@@ -10,16 +10,12 @@ export function Wordmark({ className = "" }: { className?: string }) {
       fill="currentColor"
       className={className}
     >
-      {/* Switzer Extrabold outlines, with a narrow V–A gap and a closed-base A. */}
-      <g transform="translate(0 840) scale(1 -1)">
-        <path d="M198 680L4 680L248 0L463 0L708 680L524 680L382 261L361 174L340 261Z" />
-        <path
-          transform="translate(510 0)"
-          fillRule="evenodd"
-          d="M4 0H708L465 680H247ZM330 419L351 498L372 419L464 148H238Z"
-        />
-        <path transform="translate(1172 0)" d="M55 0L238 0L238 241L331 241C381 241 398 229 409 176L445 0L634 0L584 209C573 255 555 288 526 311C579 343 608 396 608 469C608 599 508 680 344 680L55 680ZM340 536C394 536 421 506 421 459C421 413 395 381 336 381L238 381L238 536Z" />
-        <path transform="translate(1779 0)" d="M55 0L522 0L522 148L238 148L238 680L55 680Z" />
+      {/* Reference-aligned outlines: closed-base A and a straight, angular R leg. */}
+      <g transform="translate(2.915825 160) scale(2.28956229) translate(-124 -479.5)" fillRule="evenodd">
+        <path d="M124 479.5H209.4L278.8 699.5L349 479.5H430.7L322.6 776.5H230Z" />
+        <path d="M454.4 479.5H548L649.8 776.5H344.8ZM498.6 558.5L449.6 711H547.1Z" />
+        <path d="M660.54 479.5H793.16C843.77 479.5 901 505.62 901 573C901 592.25 894.42 627.31 858.5 649.4L915 776.5H833.3L783.5 670.2H740.12V776.5H660.54ZM740.12 541.5H782.16C812.34 541.5 818.9 559.82 818.9 575C818.9 582.58 815.8 608.7 782.72 608.7H740.12Z" />
+        <path d="M928.2 479.5H1009.75V711.5H1133V776.5H928.2Z" />
       </g>
     </svg>
   );

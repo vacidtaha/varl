@@ -11,7 +11,7 @@
 .programs, .feature { overflow: hidden; border-radius: 20px; background: #f5f5f7; }
 :global([data-theme="dark"]) .programs, :global([data-theme="dark"]) .feature { background: #1d1d1f; }
 .programs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.programsImage { position: relative; min-height: 340px; background: #08080a; }
+.programsImage { display: flex; align-items: center; justify-content: center; position: relative; min-height: 340px; background: #08080a; }
 .programsCopy { display: flex; flex-direction: column; justify-content: center; padding: 36px; }
 .programsCopy h2, .featureCopy h2, .moreCopy h3 { color: var(--text-strong); font-size: 17px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
 .programsCopy p, .featureCopy p, .moreCopy p { color: var(--text-secondary); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
